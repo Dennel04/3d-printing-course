@@ -1,0 +1,10 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "id": "9bfc29ad-cde6-4d2b-8017-f41ed2eb0a58",
+  "author": "3D printimine ja CAD",
+  "description": {"": "Import and audit the MG400 Lab 3 candidate"},
+  "version": "1.0.0",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac"
+}

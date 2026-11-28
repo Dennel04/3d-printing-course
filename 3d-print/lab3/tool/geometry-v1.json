@@ -1,0 +1,99 @@
+{
+  "offsets_mm": {
+    "cup": [
+      0.0,
+      0.0,
+      -69.2
+    ],
+    "nozzle": [
+      51.0,
+      24.0,
+      -53.0
+    ],
+    "uv_spot": [
+      -55.0,
+      0.0,
+      -82.0
+    ],
+    "camera_center": [
+      36.8500006863085,
+      -7.120000064101166,
+      -82.0
+    ]
+  },
+  "flange_hole_centers_mm": [
+    [
+      5.740251485476348,
+      13.858192987669302
+    ],
+    [
+      -13.858192987669302,
+      5.740251485476349
+    ],
+    [
+      -5.7402514854763425,
+      -13.858192987669304
+    ],
+    [
+      13.858192987669304,
+      -5.740251485476343
+    ]
+  ],
+  "flange_max_center_error_mm": 8.709252538386706e-08,
+  "camera_registration_median_mm": 0.012427912758645389,
+  "overlaps": [],
+  "access": {
+    "Head_keepout": [],
+    "Syringe_envelope": [],
+    "Flange_driver_clearance": {
+      "tested_diameter_mm": 6.0,
+      "overlaps_mm3": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "optical_comparison": {
+    "Cup_metal_envelope": {
+      "bare_overlap_mm3": 1612.0757634019303,
+      "exit_overlap_mm3": 0.0,
+      "exit_clearance_mm": 33.76087495032313
+    },
+    "Cup_rubber_envelope": {
+      "bare_overlap_mm3": 3142.088632529978,
+      "exit_overlap_mm3": 0.0,
+      "exit_clearance_mm": 25.84196384065175
+    },
+    "Tip_envelope": {
+      "bare_overlap_mm3": 0,
+      "exit_overlap_mm3": 0.0,
+      "exit_clearance_mm": 91.56943047219971
+    },
+    "Syringe_envelope": {
+      "bare_overlap_mm3": 0.0,
+      "exit_overlap_mm3": 0.0,
+      "exit_clearance_mm": 102.16295947218481
+    }
+  },
+  "led_to_tip_mm": 112.8545967163057,
+  "exit_radius_on_cure_plane_mm": 21.12704918032787,
+  "measured_subtotal_g": 54.11,
+  "measured_g": {
+    "cup_assembly": 42.03,
+    "empty_barrel": 6.33,
+    "xiao": 4.05,
+    "glass": 1.7
+  },
+  "reference_head_g": 24.05,
+  "table_valve_g": 68.84,
+  "solid_pla_estimate_g": {
+    "Adapter": 17.78264406575554,
+    "C_clip_v2": 10.211874287643475,
+    "UV_shroud_candidate": 31.57155469484414,
+    "Aperture_candidate": 5.928367675361553
+  },
+  "nominal_payload_limit_g": 500,
+  "payload_g": null
+}

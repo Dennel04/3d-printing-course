@@ -2,7 +2,7 @@
 
 **Maht:** 28 tundi | **Hindamine:** 20 punkti | **Meeskond:** 3 tudengit | **Välja antud:** 27.10.26 | **Tellimine:** 06.11.2026 | **Esimene kaitsmine:** 19.11.2026, veebis
 
-See on meeskonna tööpäevik ja otsuste register. Täielik ametlik ülesanne on failis [`assignment-EST.md`](assignment-EST.md), mis on bait-baidilt identne [Kaspar Kallase ajakohase failiga](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/3D%20printing/3D%20Printing%20%5BLab%203%5D%20EST.md). Kontrollitud 25.10.2026; Git blob SHA: `b15821c7c47bc22f1549b3aed6b7280a8cb4b651` (sama kui 24.10.2026 kontrollversioon). Ametlik ülesanne on varasemate plaanide suhtes ülimuslik. Mõõtmised, arvutused, CAD-referentsid ja füüsilised katsed hoitakse eraldi; varasemad päevikukirjed säilivad.
+See on meeskonna tööpäevik ja otsuste register. Kohalik [`assignment-EST.md`](assignment-EST.md) on 25.10.2026 kontrollitud koopia, Git blob `b15821c7c47bc22f1549b3aed6b7280a8cb4b651`. 28.11.2026 kontrollitud ametlik versioon (Git blob `fc4852601615cfdef52367908f47f92953a06fbf`) sisaldab 14.11 parandust Fusioni arhiivide kohta. Kaitsmisel kehtib ajakohane ülesanne. [Kaspar Kallase ametlik ülesanne](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/3D%20printing/3D%20Printing%20%5BLab%203%5D%20EST.md).
 
 ## Eesmärk ja tööjärjekord
 
@@ -18,7 +18,7 @@ TODO — kirjeldada pärast tegelikke meeskonna otsuseid.
 
 ## Kontrollnimekiri
 
-Järgmised 14 kohustuslikku punkti on ametlikust ülesandest sõna-sõnalt. Ühtegi füüsilist kriteeriumi ei loeta dokumentatsiooni uuendamisega tehtuks.
+Nimekirjas on 15 kohustuslikku punkti koos 14.11.2026 lisatud arhiivinõudega. Ühtegi füüsilist kriteeriumi ei loeta dokumentatsiooni uuendamisega tehtuks.
 
 - [ ] Kõik osad mõõdetud nihikuga ja Fusionis kehadena olemas: klapp koos kinnitusega, süstal, süstla otsikud, UV LED jahutusradiaatoril, napp, kaameramoodul.
 - [ ] Õhu teekond skeemina ja kaalueelarve tabelina failis `docs/tool_layout.md`.
@@ -33,6 +33,7 @@ Järgmised 14 kohustuslikku punkti on ametlikust ülesandest sõna-sõnalt. Üht
 - [ ] Prügitopsi hoidik ja otsiku parkimiskoht ruudustikus.
 - [ ] Kuiv läbijooks: mine doseerimise kohta, tõsta klaas, mine kõvendamise kohta, 20 korda. Miski ei haagi. Tulemus failis `docs/cycle_test.csv`.
 - [ ] Tellimus 06.11 failis `docs/bom.md`.
+- [ ] Iga Fusioni disaini avamiseks on repos Fusioni arhiiv (`.f3d` või lingitud osadega disainil `.f3z`).
 - [ ] Repo ja arenduspäevik täidetud, tag `3d-print-lab3`.
 
 ## Tööplaan ja dokumenteeritavad tõendid
@@ -77,7 +78,7 @@ Failid asuvad [ametlikus kaustas](https://github.com/KKallas/Narva-subjects/tree
 
 ## Tööfailid
 
-- [`assignment-EST.md`](assignment-EST.md) — täpne ametlik koopia.
+- [`assignment-EST.md`](assignment-EST.md) — 25.10 kontrollitud ülesandekoopia. 14.11 arhiivinõue on ülal kontrollnimekirjas.
 - [`docs/measurements.md`](docs/measurements.md) — mõõtmised, O-rõnga arvutuse ja UV-katte väljad.
 - [`docs/test-procedure.md`](docs/test-procedure.md) — mõõtmise, CAD-kontrolli ja füüsiliste katsete juhend.
 - [`docs/tool_layout.md`](docs/tool_layout.md) — õhuskeem, kaalueelarve, klapi ja abikohtade asukoha otsus.
@@ -89,7 +90,7 @@ Failid asuvad [ametlikus kaustas](https://github.com/KKallas/Narva-subjects/tree
 
 ## CAD-failide tulevane hoidmine
 
-Iga füüsiline iteratsioon säilitatakse eraldi versioonina koos lähtefaili, STL-i ja 3MF-iga. Praegu uut CAD-i ega eksporti ei loodud. Olemasolevad kaustad: `nut-pocket-test/` (vajadusel adapteri mutritasku), `valve-mount/` (õpetaja kinnituse süsteemiadapter), `tool/` (uus tööriistahoidik ja süstla päis), `purge-cup-holder/`, `nozzle-park/`.
+Iga füüsiline iteratsioon säilitatakse eraldi versioonina koos lähtefaili ja ekspordiga. [MG400 tööriista CAD-kandidaat v1](tool/README.md) sisaldab STEP-koostu, STL-e, parameetrilist lähtekoodi ja kaksiku aruannet. Kaustad `nut-pocket-test/`, `valve-mount/`, `purge-cup-holder/` ja `nozzle-park/` on eraldi detailide arenduseks.
 
 ## Andmehõive Lab 3 tilgaplaadid ja AtomS3R maketid
 
@@ -151,3 +152,11 @@ Lisa iga töökorra lõppu uus sissekanne; ära kirjuta varasemaid sissekandeid 
 **15.11.2026 — täiendus pärast korduvat kuivsobitust**
 - Süstal istus sügavamale C-klambrisse asetatuna tihedalt. Vaba pöörlemist ega iseeneslikku telgnihkumist ei täheldatud. Eemaldamiseks tuli jõudu rakendada. Istuvuse korratavus ja 20 vahetust töökoostus on kontrollimata. [Kordusproov](docs/test-procedure.md#kordusproov-ja-leitud-süstlapäis-15112026).
 - Laboris leitud must päis kaalus 24,05 g. Süstla pöördkinnitus ja õhuvooliku mehaaniline püsimine said kuivalt kontrollitud. Leitud päist saab kasutada CAD-i võrdlusdetailina. Meeskonna enda prinditud O-rõngaga päis ning surve- ja lekkekatse on veel teha. [Mõõtmine](docs/measurements.md#mõõtmised-15112026) · [Kuivsobitus](docs/test-procedure.md#kordusproov-ja-leitud-süstlapäis-15112026).
+
+**28.11.2026 — tööriista CAD-kandidaat ja kaksiku kontroll**
+- Koostati CadQuery ja OpenCascade'iga flantsi vaheplaat ning imuriista, C-klambri, UV-mooduli ja XIAO koost. Kontrolliti flantsi avakeskmeid, ligipääsu, keha lõikeid ning UV otseste kiirte ümbrikku. Diafragma lahutas otseste kiirte ümbriku imuriistast. [CAD-kandidaat](tool/README.md) · [Geomeetriaaruanne](tool/geometry-v1.json).
+- MG400 kaksikus kontrolliti doseerimise, klaasi võtmise, töökohta paneku, kõvendamise ja väljundi poose. Paigutust muudeti pärast esimesi kokkupõrkeid. [Liikumisaruanne](tool/motion-v1.json).
+- Valmisid lähtekood, STEP, STL, arvutuslikud nihked ja Fusioni impordiskript. Füüsiline koost, kaalumine, valgusohutus, Fusioni kontroll ja uue koostu printimine jäävad järgmisse etappi.
+
+**28.11.2026 — v1 ülevaatus enne vahekommiti**
+- Võrreldi STEP-i, STL-i, lähtekoodi ja aruandeid. R50 tulemus hõlmab 1064 diskreetset proovi kahel akukõrgusel valitud marsruudil. Ametliku ülesande 14.11 arhiivinõue lisati kontrollnimekirja. [V1 ülevaatus ja Fusioni toimingud](tool/README.md).

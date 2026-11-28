@@ -59,6 +59,16 @@ kontrollread, mitte summale lisatavad komponendid.
 | Lõplik kogumass | TODO — waiting for physical measurement | Kõik robotil olevad osad + täis süstal + klaas; kontrollkaalumine. |
 | Allesjääv varu | TODO — waiting for physical measurement | `500 g − lõplik kogumass`. |
 
+### Kandidaadi v1 massid
+
+CAD-kandidaat v1 jätab klapi esialgu lauale. Geomeetriaaruanne sisaldab
+mõõdetud napa koostu, tühja süstlakorpuse, XIAO ja klaasi vahesummat
+54,11 g ning täismaterjalist PLA arvutusmassi. Leitud 24,05 g päis jääb
+võrdlusdetailiks. Täis süstal, lõplik päis, LED, radiaator, kruvid,
+kaamerahoidik ning kaasaliikuvad voolikud ja kaablid on veel kaaluda.
+Nende järel saab hinnata kogu tööriista vastavust 500 g nõudele.
+[Kandidaadi massiarvutus](../tool/geometry-v1.json).
+
 ## Pneumaatika teekond
 
 Tööversioon, mitte lõplik paigutus:
