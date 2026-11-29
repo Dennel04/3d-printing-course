@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="484" viewBox="0 0 1000 484" role="img" aria-labelledby="title desc">
+  <title id="title">Klaasi sisendhoidiku käsitsi kergendamise kontseptsioon</title>
+  <desc id="desc">Pealtvaade ja suurendatud külglõige. Sinakasrohelised on säilitatavad liidesed, oranžid on võimalikud muutekohad.</desc>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <path d="M0 0v8" stroke="#a84f19" stroke-width="2"/>
+    </pattern>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5 0 7Z" fill="#35475b"/>
+    </marker>
+    <g id="pocket">
+      <rect x="-50" y="-50" width="100" height="100" rx="5" fill="#d6efea" stroke="#28685e" stroke-width="2"/>
+      <path d="M-6 0H6M0-6V6" stroke="#28685e" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="32" fill="none" stroke="#28685e" stroke-dasharray="3 4"/>
+    </g>
+    <style>
+      text{font-family:system-ui,sans-serif;fill:#152b3e}
+      .lead{font-size:24px;font-weight:700}
+      .sub{font-size:17px;font-weight:650}
+      .label{font-size:13px}
+      .line{fill:none;stroke:#35475b;stroke-width:1.4;marker-end:url(#arrow)}
+      .change{fill:url(#hatch);stroke:#a84f19;stroke-width:1.6;stroke-dasharray:5 3}
+    </style>
+  </defs>
+  <rect width="1000" height="484" fill="#fff"/>
+  <text x="32" y="38" class="lead">H · kergendamise kontseptsioon</text>
+  <text x="32" y="78" class="sub">Pealtvaade (XY)</text>
+  <text x="460" y="78" class="sub">Põhimõtteline lõige (Y = +21 mm, Z suurendatud)</text>
+
+  <rect x="44" y="111" width="274" height="274" rx="12" fill="#f2f4f6" stroke="#35475b" stroke-width="2"/>
+  <use href="#pocket" x="112" y="179"/>
+  <use href="#pocket" x="250" y="179"/>
+  <use href="#pocket" x="112" y="317"/>
+  <use href="#pocket" x="250" y="317"/>
+  <path d="M181 119V377M51 248H310" fill="none" stroke="#8896a1" stroke-dasharray="5 5"/>
+  <path d="M165 215L175 228 175 243 157 243ZM197 215L187 228 187 243 205 243ZM165 281L175 268 175 253 157 253ZM197 281L187 268 187 253 205 253Z" class="change"/>
+  <path d="M56 113h23l-23 16ZM305 383h-23l23-16Z" class="change"/>
+  <path d="M74 179H287" stroke="#33465b" stroke-dasharray="3 4"/>
+  <text x="323" y="182" class="label">Lõiketasand</text>
+  <text x="325" y="207" class="label">Pesa 30,6 × 30,6 mm</text>
+  <path d="M323 211H276" class="line"/>
+  <text x="325" y="244" class="label">Võimalik avatud</text>
+  <text x="325" y="261" class="label">kergendus südamikus</text>
+  <path d="M323 255H211" class="line"/>
+  <text x="32" y="413" class="label">Pesade keskmed: X/Y = ±21 mm · Gridfinity samm 42 mm</text>
+
+  <path d="M471 220H919V300H471Z" fill="#f2f4f6" stroke="#35475b" stroke-width="2"/>
+  <path d="M471 188H496V220H670V188H720V220H894V188H919V236H471Z" fill="#d6efea" stroke="#28685e" stroke-width="2"/>
+  <path d="M472 300H692L676 322V357L672 363H491L487 357V322ZM698 300H918L903 322V357L899 363H718L714 357V322Z" fill="#d6efea" stroke="#28685e" stroke-width="2"/>
+  <path d="M477 296H913" stroke="#28685e" stroke-width="2"/>
+  <path d="M645 298L661 277H674L690 298M700 298L716 277H729L745 298" class="change"/>
+  <path d="M655 269L672 249 689 269M701 269L718 249 735 269" class="change"/>
+  <path d="M502 298L516 281M874 281L889 298" stroke="#a84f19" stroke-width="3" stroke-dasharray="5 3"/>
+  <path d="M501 219V198H665V219ZM725 219V198H889V219Z" fill="#e6f0fa" stroke="#6b8baa" stroke-width="1"/>
+  <path d="M583 127V194M807 127V194" class="line"/>
+  <text x="634" y="134" class="label">Napa vaba ligipääs</text>
+  <text x="754" y="174" class="label">Klaasi istumistasand Z = 4 mm</text>
+  <path d="M865 178L880 215" class="line"/>
+  <text x="485" y="258" class="label">Võimalik ribi</text>
+  <path d="M560 253L649 259" class="line"/>
+  <text x="784" y="258" class="label">Võimalik õõnsus</text>
+  <path d="M780 260L731 277" class="line"/>
+  <text x="469" y="396" class="label">Faasi kandidaadid avatud servas ja välisnurkades</text>
+  <path d="M533 383L511 306" class="line"/>
+  <text x="764" y="397" class="label">Jala kontaktpinnad</text>
+  <path d="M832 383V367" class="line"/>
+
+  <rect x="32" y="443" width="18" height="16" fill="#d6efea" stroke="#28685e"/>
+  <text x="58" y="456" class="label">Säilitatav liides</text>
+  <rect x="199" y="443" width="18" height="16" class="change"/>
+  <text x="225" y="456" class="label">Võimalik muutus pärast pilooti</text>
+  <text x="713" y="456" class="label">Skeem · muudatuste mõõdud on lahtised</text>
+</svg>

@@ -6,9 +6,11 @@ Lühenda ühe kasutuses oleva prinditud detaili prindiaega või paranda üht tei
 
 ## Seis 29.11.2026
 
-Soovitus on **Lab 2 klaasi 2 × 2 Gridfinity sisendhoidik** (`glass-input-holder`, v3) ja mõõdik **lühem prindiaeg sama tugevuse juures**. Hoidikul on Fusioni lähtefail, STL ja PrusaSliceri projekt ning robot on nelja pesa kaudu klaasi teisaldanud. Valik on esialgne, kuni meeskond on tuvastanud füüsilise v3, mõõtnud töökoormuse suuruse ja suuna, teinud originaalil pilootkatse ning kinnitanud Fusionis Generative Designi tööruumi ja uuringu lahendamise ligipääsu. [Kandidaadid ja originaal](docs/analysis_original.md) · [Fusioni ligipääs](docs/generative_setup.md)
+Kasutaja kinnitas ettevalmistuseks **Lab 2 klaasi 2 × 2 Gridfinity sisendhoidiku** (`glass-input-holder`, v3) ja mõõdiku **lühem prindiaeg sama tugevuse ja sobivuse juures**. Hoidikul on Fusioni lähtefail, STL ja PrusaSliceri projekt ning robot on nelja pesa kaudu klaasi teisaldanud. Meeskonna kinnitus, füüsilise v3 tuvastamine, töökoormuse mõõtmine, originaali piloot ja Fusionis uuringu lahendamise ligipääs on TODO. [Kandidaadid ja originaal](docs/analysis_original.md) · [Fusioni ligipääs](docs/generative_setup.md)
 
 Originaali kolme asendi viilutused, [Z-ristlõiked](docs/analysis_original.md#ristlõiked-mudeli-z-teljel) ja [analüüsi töövihik](notebooks/analysis.ipynb) on olemas. H ja G kuut viilutust saab teha pärast pilooti ja disainide valmimist. Füüsilised mõõtmised, koormus, Fusioni ligipääs, seeria orientatsioonid, simulatsioonid ja vahetus on ootel. Ühine 27-väljaline kirje on tarkvaras teostatud ja ootab osapoolte lõplikku kinnitust. [Viilutused](notebooks/README.md) · [Integratsioon](docs/integration.md)
+
+Simulatsiooni ettevalmistuses on olemas [originaali 1 N võrdlus](docs/simulation.md#originaali-esialgne-1-n-arvutus), [H kontseptsioon](docs/design_comparison.md#h-kontseptsioon) ja [Generative Designi abikehad ning seadistus](docs/generative_setup.md). H ja G mudelid valmivad pärast pilooti.
 
 ## Kontrollnimekiri
 
@@ -70,3 +72,8 @@ Lisa iga töösessiooni järel uus sissekanne koos kuupäeva, osalejate, töö, 
 - Arvutasin originaali ristlõiked ning säilitasin uued O-B ja O-C PrusaSliceri projektid. Ajahinnangud on 1 h 32 min 15 s ja 1 h 4 min 20 s.
 - Lisatud on üheksa eksemplari analüüsi notebook ja avaldatud 27-väljalise kirje põhjal täpsustatud CAD-i vahetuslogi. Viienda klaasi jaoks on teada üks geomeetriliselt võimalik kalibreerimiskast. Teise suuna lisapesa ja mõlema füüsiline sobivus vajavad kinnitamist.
 - Ootel on töökoormuse mõõtmine ja originaali piloot. H ja G tulevad pärast pilooti. [Ristlõiked](docs/analysis_original.md#ristlõiked-mudeli-z-teljel) · [Viilutused ja notebook](notebooks/README.md) · [Vahetuslogi](docs/integration.md)
+
+**29.11.2026 · simulatsiooni ettevalmistus (Codex)**
+
+- Kasutaja kinnitas v3 ja prindiaja kriteeriumi ettevalmistuseks. Töölaua originaal ja töökoormus ootavad endiselt kontrolli.
+- Tegin nelja 1 N koormuse ja kinnituse kombinatsiooniga [originaali lokaalse FEA](docs/simulation.md#originaali-esialgne-1-n-arvutus). Lisasin [käsitsi kergendamise skeemi](docs/design_comparison.md#h-kontseptsioon) ja eksportisin [viis Preserve- ning üheksa Obstacle-keha](docs/generative_setup.md#step-abikehad). Fusioni uuringud, H ja G geomeetria ning füüsilised katsed on TODO.

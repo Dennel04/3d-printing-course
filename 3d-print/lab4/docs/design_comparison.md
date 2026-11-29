@@ -1,6 +1,6 @@
 # Kolme disaini võrdlus
 
-Tööplaan lähtub [soovitatud v3 klaasihoidikust](analysis_original.md). Kinnita detail, mõõdik, koormus ja originaalil proovitud katse enne ümberjoonistamist.
+Kasutaja kinnitas ettevalmistuseks [v3 klaasihoidiku](analysis_original.md) ja lühema prindiaja sama tugevuse ning sobivuse juures. Enne ümberjoonistamist kinnita meeskonnaga füüsiline detail, mõõdetud koormus ja korratav katse originaalil.
 
 | Tähis | Versioon | Töö Fusionis |
 | --- | --- | --- |
@@ -11,6 +11,17 @@ Tööplaan lähtub [soovitatud v3 klaasihoidikust](analysis_original.md). Kinnit
 Võrdle Fusionis kõigi nelja pesa keskust, põranda ja serva kõrgust, seinu, nurki ning kõigi Gridfinity jalgade kontaktpindu ja sammu. Hoia ka klaasi ja napa liikumistee vaba. Salvesta mõõdukontroll ja ekraanipildid koos muudetava Fusioni faili viitega. Füüsiliste liideste lubatud kõrvalekalded lepi kokku [piloodis](test-procedure.md#2-koormus-ja-originaali-piloot).
 
 Pärast valiku kinnitamist hoia uued failid detaili nimega alamkaustas. Kasuta `src/` Fusioni arhiividele (`.f3d` või lingitud koostul `.f3z`), `stl/` eksporditud kehadele ja `3mf/` viilutusprojektidele. Seo iga prinditud eksemplar tema STL-i ja 3MF-iga. Sama geomeetria ning profiiliga kordused võivad viidata samale failipaarile. Kui faili sisu muutub, salvesta uue versioonina. Lisa fotod ja simulatsioonipildid tõendi tekkimisel ning lingi muudetavad uuringud.
+
+## H kontseptsioon
+
+![Pealtvaade ja suurendatud lõige H võimalikest kergenduskohtadest](h-concept.svg)
+
+[Muudetav skeem](h-concept.svg)
+
+- Lukusta kõigi nelja pesa 30,6 × 30,6 mm sirgseinte vahe, keskmed X/Y = ±21 mm, põrand Z = 4 mm, servad ja sissejuhikud. Säilita Gridfinity jalgade 2 × 2 paigutus 42 mm sammuga, jalaprofiil ja ruudustiku harjade istupinnad. Jäta klaasi ning napa liikumistee vabaks.
+- Uuri plaadi sisemist tsooni jalgade vahel ja koormusest kaugemaid välisnurki. Katseta pärast pilooti avatud õõnsusi või lõikeid, mida piiravad pesapõhi, jala ühendustsoon ja mõõdetud jõutee. Väldi kinniseid kohti, kust tuge välja võtta ei saa.
+- Võimalikud jäigastusribid ühendavad koormatud pesapõranda või serva jalgade juurtega. Esmalt jäta alles vaheseina ühendus plaadiga. Lisa avatud alumisele servale või välisnurgale 45° faas ainult siis, kui see säilitab liidese ja vähendab tuge valitud prindisuunas.
+- Kontrolli esimesena koormuse suurust ja asukohta. [1 N võrdlus](simulation.md#originaali-esialgne-1-n-arvutus) näitab, kuidas kinnituse muutus muudab pingejaotust. Skeem fikseerib uurimiskohad. H kuju, ribi ja seina mõõdud valitakse pärast pilooti ning kontrollitakse viilutaja rajavaates.
 
 ## Tulemused
 
