@@ -21,8 +21,9 @@ SUCK_DO, BLOW_DO = 2, 1  # pump box: DO2 suck, DO1 blow (verified in the lab)
 
 
 class RealRobot:
-    def __init__(self, ip=DEFAULT_IP, z_floor=Z_FLOOR, speed_ratio=10, **driver_kw):
+    def __init__(self, ip=DEFAULT_IP, z_floor=Z_FLOOR, speed_ratio=10, *, driver_factory=None, **driver_kw):
         self.ip, self.z_floor, self.speed_ratio = ip, z_floor, speed_ratio
+        self.driver_factory = driver_factory
         self.driver_kw = driver_kw        # tests point the driver at a fake robot (ports=...)
         self.robot = None
         self.lock = threading.Lock()      # connect / disconnect only; the driver is thread-safe
@@ -78,12 +79,14 @@ class RealRobot:
         return st
 
     def _connect(self, b):
+        if self.driver_factory is None:
+            return {"ok": False, "error": "Direct connections are blocked; use the shared MG400 gateway"}
         ip = b.get("ip") or self.ip
         with self.lock:
             if self.robot is not None:
                 self.robot.close()
                 self.robot = None
-            robot = DobotMG400(ip, **self.driver_kw)
+            robot = self.driver_factory(ip, **self.driver_kw)
             try:
                 robot.connect()
             except DobotError as e:

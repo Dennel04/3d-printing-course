@@ -160,3 +160,15 @@ Lisa iga töökorra lõppu uus sissekanne; ära kirjuta varasemaid sissekandeid 
 
 **28.11.2026 — v1 ülevaatus enne vahekommiti**
 - Võrreldi STEP-i, STL-i, lähtekoodi ja aruandeid. R50 tulemus hõlmab 1064 diskreetset proovi kahel akukõrgusel valitud marsruudil. Ametliku ülesande 14.11 arhiivinõue lisati kontrollnimekirja. [V1 ülevaatus ja Fusioni toimingud](tool/README.md).
+
+
+**29.11.2026 — jaama tarkvaralised turvapiirid**
+
+- Hub käivitub iga kord simulatsioonis ning vana `.mode` ei mõjuta
+  käivitust. Pärisrežiim vajab ühist MG400 lüüsi ja uut kohalikku luba;
+  tavakäivitus jääb simulatsiooni. J1–J3 hoidekäsk on pärisrežiimis
+  keelatud. Eraldiseisva valija ja kalibreerimisskripti otserajad on lukus.
+- Hub teenindab Three.js mooduleid [kohalikest failidest](../hub/static/vendor/three/LICENSE)
+  ja piirab JSON-päringut. Tarkvaratestid kasutavad simulaatorit või
+  kohalikku võltsrobotit. Enne päriskatset on vaja füüsilist hädastoppi,
+  seiskumise ja ühenduse kao kontrolli ning kinnitatud tööriista koostu.

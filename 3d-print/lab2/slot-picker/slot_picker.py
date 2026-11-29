@@ -5,7 +5,7 @@ Drive: click a cell, the suction cup goes up to travel_z, across, and down to th
 Test: choose the input / workstation / output holders, teach their pick and place points, run the
 glass cycle (cycle.py) one glass or four at a time and save each round into docs/refit_test.csv.
 
-Talks to the mg400-base server (http://127.0.0.1:8000), which must already be connected and enabled.
+The standalone hardware server is disabled. The Station Hub embeds the picker.
 Cell X/Y come from the grid fit in ../calibration/cells.py.
 
 Usage: python slot_picker.py [--port 8010] [--check]
@@ -17,8 +17,7 @@ import math
 import sys
 import threading
 import time
-import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -42,6 +41,22 @@ _, cell_robot = calibration.fit()
 
 CELL_NAMES = [f"{letter}{n:+d}" for letter in LETTERS for n in NUMBERS]
 HOLDER_KEYS = ("name", "type", "cells", "status", "no_go", "teach")
+
+
+MAX_JSON_BYTES = 64 * 1024
+
+
+class RequestBodyError(ValueError):
+    def __init__(self, status, message):
+        super().__init__(message)
+        self.status = status
+
+
+def finite_json_number(raw):
+    value = float(raw)
+    if not math.isfinite(value):
+        raise ValueError("expected a finite number")
+    return value
 
 
 class ToolCamera:
@@ -170,17 +185,6 @@ def build_cells(layout):
                           "holder": holder["name"] if holder else None,
                           "type": holder.get("type") if holder else None, "blocked": reason})
     return cells
-
-
-class Mg400:
-    def __init__(self, base):
-        self.base = base
-
-    def call(self, path, body=None):
-        req = urllib.request.Request(self.base + path,
-                                     data=None if body is None else json.dumps(body).encode(),
-                                     headers={"Content-Type": "application/json"})
-        return json.load(urllib.request.urlopen(req, timeout=5))
 
 
 class Sequencer:
@@ -556,11 +560,40 @@ def make_handler(layout, seq, port):
             else:
                 self._json(404, {"error": "not found"})
 
+        def _read_json(self, max_bytes=MAX_JSON_BYTES):
+            lengths = self.headers.get_all("Content-Length", [])
+            if self.headers.get("Transfer-Encoding") or len(lengths) != 1:
+                raise RequestBodyError(400, "one Content-Length header is required")
+            raw_length = lengths[0]
+            if not raw_length.isascii() or not raw_length.isdecimal():
+                raise RequestBodyError(400, "invalid Content-Length")
+            if len(raw_length) > 10 or int(raw_length) > max_bytes:
+                raise RequestBodyError(413, "JSON body too large")
+            length = int(raw_length)
+            self.connection.settimeout(3.0)
+            try:
+                raw = self.rfile.read(length)
+            except TimeoutError as exc:
+                raise RequestBodyError(408, "JSON body timed out") from exc
+            finally:
+                self.connection.settimeout(None)
+            if len(raw) != length:
+                raise RequestBodyError(400, "incomplete JSON body")
+            try:
+                value = json.loads(raw, parse_float=finite_json_number, parse_constant=finite_json_number)
+            except (ValueError, RecursionError) as exc:
+                raise RequestBodyError(400, "invalid JSON") from exc
+            if not isinstance(value, dict):
+                raise RequestBodyError(400, "JSON object required")
+            return value
+
         def do_POST(self):
             if (why := self._foreign(post=True)):
                 return self._json(403, {"ok": False, "error": why})
-            length = int(self.headers.get("Content-Length") or 0)
-            data = json.loads(self.rfile.read(length) or b"{}")
+            try:
+                data = self._read_json()
+            except RequestBodyError as exc:
+                return self._json(exc.status, {"ok": False, "error": str(exc)})
             try:
                 if self.path == "/api/goto":
                     cell = table["by_name"].get(data.get("cell"))
@@ -682,11 +715,7 @@ def main():
             c = next(c for c in cells if c["name"] == name)
             print(f"{name}: {c['x']:.2f} / {c['y']:.2f}  r {c['radius']}")
         return
-    seq = Sequencer(Mg400(layout["mg400_api"]), layout, ToolCamera(layout["camera_port"]),
-                    PressureMonitor(layout.get("pressure_port")))
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(layout, seq, args.port))
-    print(f"slot picker on http://127.0.0.1:{args.port}  (mg400-base: {layout['mg400_api']})")
-    server.serve_forever()
+    ap.error("Standalone hardware route disabled; use the Station Hub in Simulation.")
 
 
 if __name__ == "__main__":

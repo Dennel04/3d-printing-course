@@ -1,2 +1,2 @@
 -r ../sim/requirements.txt
-pyserial
+pyserial==3.5

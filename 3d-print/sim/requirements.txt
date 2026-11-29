@@ -1,8 +1,8 @@
 mujoco==3.17.0
 trimesh==5.2.0
 python-fcl==0.7.0.11
-numpy
-rtree
-matplotlib
-networkx
-cascadio
+numpy==2.5.5
+rtree==1.4.1
+matplotlib==3.11.2
+networkx==3.7
+cascadio==0.1.1

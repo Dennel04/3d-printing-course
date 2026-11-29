@@ -11,12 +11,13 @@ import unittest
 import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from unittest.mock import Mock
 
 HUB = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HUB))
 import hub  # noqa: E402
 from sim_robot import SimRobot, Z_FLOOR  # noqa: E402
-from real_robot import RealRobot  # noqa: E402
+from real_robot import DobotMG400, RealRobot  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fake_mg400 import FakeMG400  # noqa: E402
 
@@ -221,6 +222,16 @@ class SceneStaleTest(unittest.TestCase):
                 hub.VIEWER_DATA = old
 
 
+class RealStartupPolicyTest(unittest.TestCase):
+    def test_restart_is_simulated_and_requires_a_local_gate(self):
+        real = Mock()
+        robots = hub.Robots(real, SimRobot())
+        self.assertEqual(robots.mode, "sim")
+        with self.assertRaisesRegex(ValueError, "local approval"):
+            robots.select_mode("real")
+        real.call.assert_not_called()
+
+
 class HubApiTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -230,9 +241,15 @@ class HubApiTest(unittest.TestCase):
         s.close()
         # Real = a fake MG400 on localhost: the tests switch to Real and must never reach the lab arm
         cls.fake = FakeMG400()
-        real = RealRobot(ip="127.0.0.1", command_timeout=0.5, ports=cls.fake.ports,
+        real = RealRobot(driver_factory=DobotMG400, ip="127.0.0.1", command_timeout=0.5, ports=cls.fake.ports,
                          settings_port=cls.fake.settings_port)
-        handler, cls.robots = hub.build(hub.HERE.parent / "lab2", cls.port, real=real)
+        cls.approvals = set()
+        def confirm(proof):
+            if not isinstance(proof, str) or proof not in cls.approvals:
+                return False
+            cls.approvals.remove(proof)
+            return True
+        handler, cls.robots = hub.build(hub.HERE.parent / "lab2", cls.port, real=real, confirm_real=confirm)
         cls.server = ThreadingHTTPServer(("127.0.0.1", cls.port), handler)
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.robots.sim.speed_ratio = 30
@@ -242,6 +259,10 @@ class HubApiTest(unittest.TestCase):
         cls.server.shutdown()
         cls.robots.real.call("/disconnect")
         cls.fake.close()
+
+    def approve_real(self):
+        self.approvals.add("synthetic-local-approval")
+        return self.req("/hub/mode", {"mode": "real", "local_approval": "synthetic-local-approval"})
 
     def req(self, path, body=None):
         r = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}",
@@ -279,7 +300,7 @@ class HubApiTest(unittest.TestCase):
 
     def test_mode_switch_locks_motion(self):
         self.req("/hub/arm", {"armed": True})
-        self.req("/hub/mode", {"mode": "real"})
+        self.assertTrue(self.approve_real()["ok"])
         self.req("/hub/mode", {"mode": "sim"})
         self.assertFalse(self.req("/hub/state")["motion"]["armed"])
 
@@ -319,20 +340,68 @@ class HubApiTest(unittest.TestCase):
         self.assertEqual(st["robot"]["mode_name"], "ENABLED")
 
     def test_mode_switch(self):
-        self.assertTrue(self.req("/hub/mode", {"mode": "real"})["ok"])
+        self.assertFalse(self.req("/hub/mode", {"mode": "real"})["ok"])
+        self.assertTrue(self.approve_real()["ok"])
         self.assertEqual(self.req("/hub/state")["mode"], "real")
         self.assertTrue(self.req("/hub/mode", {"mode": "sim"})["ok"])
         self.assertFalse(self.req("/hub/mode", {"mode": "both"})["ok"])
+        self.assertFalse(self.req("/hub/mode", {
+            "mode": "real", "local_approval": "synthetic-local-approval",
+        })["ok"])
+
+    def test_real_joint_hold_is_refused(self):
+        self.assertTrue(self.approve_real()["ok"])
+        try:
+            self.assertTrue(self.req("/hub/arm", {"armed": True})["ok"])
+            for axis in ("j1", "j2", "j3"):
+                reply = self.req("/hub/jog_hold", {"space": "joint", "axis": axis, "dir": 1})
+                self.assertFalse(reply["ok"])
+                self.assertIn("blocked", reply["error"])
+        finally:
+            self.req("/hub/mode", {"mode": "sim"})
+
+    def test_malformed_and_oversize_json_are_rejected(self):
+        for route in ("/hub/arm", "/api/goto"):
+            for body, status in ((b"[]", 400), (b"{", 400), (b'{"x":1e999}', 400),
+                                 (b" " * 65537, 413)):
+                request = urllib.request.Request(
+                    f"http://127.0.0.1:{self.port}{route}",
+                    data=body, headers={"Content-Type": "application/json"},
+                )
+                with self.assertRaises(urllib.error.HTTPError) as error:
+                    urllib.request.urlopen(request, timeout=5)
+                self.assertEqual(error.exception.code, status)
+
+    def test_three_modules_are_served_locally(self):
+        base = f"http://127.0.0.1:{self.port}"
+        page = urllib.request.urlopen(base + "/", timeout=5).read()
+        self.assertNotIn(b"cdn.jsdelivr.net", page)
+        for suffix in ("build/three.module.min.js", "examples/jsm/controls/OrbitControls.js",
+                       "examples/jsm/loaders/GLTFLoader.js", "examples/jsm/environments/RoomEnvironment.js",
+                       "examples/jsm/utils/BufferGeometryUtils.js", "LICENSE"):
+            with urllib.request.urlopen(base + "/static/vendor/three/" + suffix, timeout=5) as reply:
+                self.assertGreater(len(reply.read()), 100)
 
     def test_webcam_frame_is_saved(self):
         def post(body):
             return self.req("/hub/webcam/frame", {"jpeg": base64.b64encode(body).decode()})
         self.assertFalse(post(b"not a picture")["ok"])
-        reply = post(b"\xff\xd8\xff\xe0 fake jpeg")
+        jpeg = b"\xff\xd8\xff\xe0" + b"x" * (5 * 1024 * 1024)
+        reply = post(jpeg)
         self.assertTrue(reply["ok"])
         saved = hub.HERE.parent / "lab2" / "webcam-frames" / reply["name"]
-        self.assertTrue(saved.is_file())
-        saved.unlink()
+        self.addCleanup(saved.unlink, missing_ok=True)
+        self.assertEqual(saved.stat().st_size, len(jpeg))
+
+    def test_webcam_json_cannot_exceed_encoded_jpeg_limit(self):
+        limit = 4 * ((hub.WEBCAM_MAX_BYTES + 2) // 3) + 1024
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/hub/webcam/frame",
+            data=b"{}", headers={"Content-Type": "application/json", "Content-Length": str(limit + 1)},
+        )
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            urllib.request.urlopen(request, timeout=5)
+        self.assertEqual(error.exception.code, 413)
 
     def test_foreign_origin_is_refused(self):
         r = urllib.request.Request(f"http://127.0.0.1:{self.port}/hub/mode", data=b'{"mode":"real"}',

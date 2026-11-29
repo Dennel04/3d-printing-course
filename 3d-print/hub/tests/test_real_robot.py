@@ -7,13 +7,18 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from fake_mg400 import FakeMG400, wait_for  # noqa: E402
-from real_robot import RealRobot  # noqa: E402
+from real_robot import DobotMG400, RealRobot  # noqa: E402
+
+
+class ConnectionPolicyTest(unittest.TestCase):
+    def test_real_backend_cannot_connect_without_an_explicit_adapter(self):
+        self.assertFalse(RealRobot().call("/connect")["ok"])
 
 
 class RealRobotTest(unittest.TestCase):
     def setUp(self):
         self.fake = FakeMG400()
-        self.r = RealRobot(ip="127.0.0.1", z_floor=-20.0, speed_ratio=25,
+        self.r = RealRobot(driver_factory=DobotMG400, ip="127.0.0.1", z_floor=-20.0, speed_ratio=25,
                            command_timeout=0.5, ports=self.fake.ports, settings_port=self.fake.settings_port)
 
     def tearDown(self):

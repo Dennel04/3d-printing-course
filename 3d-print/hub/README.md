@@ -3,10 +3,9 @@
 One page for the MG400 cell: the robot (simulated or real), the slot picker, the live 3D twin, a
 DobotStudio-style jog pad and the twin checks.
 
-Before launching for a simulation-only session, check `3d-print/hub/.mode`. The Hub selects Simulation
-if the file is absent or contains `sim`. A saved `real` selects Real and triggers a background
-connection attempt on startup. Use the [standalone browser replay](../sim/viewer/README.md) to inspect the
-twin without launching the Hub.
+Hub käivitub alati simulatsioonis. Pärisroboti ühendus ootab ühist
+MG400 lüüsi ja kohalikku luba. [Brauseri taasesitus](../sim/viewer/README.md)
+võimaldab kaksikut vaadata ilma Hubita.
 
 From the repository root, with the virtual environment from the [simulation setup](../sim/README.md#käivitamine):
 
@@ -25,21 +24,13 @@ cd 3d-print/hub
 Open `http://127.0.0.1:8020`. The shared layout uses Windows serial port names (tool camera COM5,
 pressure COM4). Keep the standalone Slot Picker and Hub from opening the same ports at the same time.
 
-## Robot: Simulation or Real
+## Simulatsioon ja pärisrežiim
 
-| | Simulation | Real robot |
-|---|---|---|
-| What answers | `sim_robot.py` in the hub process | `real_robot.py` in the hub process: the arm over TCP/IP (`mg400/driver.py`, `--robot-ip`, default 192.168.1.6) |
-| Limits | joint limits and reach from `sim/mg400_kin.py`, Z floor −160 | the same model (`mg400/kinematics.py`), Z floor `--z-floor` (default −160), plus the robot's own |
-| Speed | 300 mm/s × ratio, 0.5 s ramp | 200 mm/s × ratio, 0.5 s ramp |
-| Before use | nothing | robot powered, nothing else driving it (no mg400-base server, DobotStudio not in JOG); API mode is switched on by Connect |
-
-| State | Meaning |
-|---|---|
-| **Selected mode** | The Hub routes requests to Simulation or Real and saves the selection in `hub/.mode` (git-ignored). The UI asks for a second click on **Real robot** to switch to it and refuses a switch during a sequence. `--robot-ip` and `--z-floor` configure Real without selecting it. |
-| **Connection** | Real can be selected while disconnected. The Hub attempts to connect on entering Real or restoring it at startup. Use **Connect** if the link is down. The driver may switch the controller to TCP/IP API mode during connection. |
-| **Enable** | Connection and controller enable are separate. The Hub sends Enable on an explicit **Enable robot** action, which also starts its servo follower. The controller may already report ENABLED while the follower is stopped, for example after a fault. |
-| **Motion** | The Hub gate for jog and Picker movement starts off and resets on a mode switch. Check it after reconnecting. Switch it on only with the work area clear and the physical emergency stop within reach. |
+Simulatsioon kasutab `sim_robot.py` ja liigendi mudelit
+`sim/mg400_kin.py`. Käivitamisel ja režiimivahetusel on Motion väljas.
+Varasem `.mode` fail ei mõjuta käivitust. Ühise lüüsi adapterita ei saa
+pärisrežiimi valida ega käske pärisrobotile saata. Testides kasutatakse
+pärisrežiimi kontrolliks kohalikku võltsrobotit.
 
 **One motion lock for the whole hub.** Every request that can move the arm (jog, picker drive, go above, move
 glass, cycle, probe) is refused by the server until the **Motion** switch at the top of the Jog tab is on.
@@ -105,3 +96,19 @@ calibration and writes test files to a temporary directory. Its Smart Solutions 
 needs the sibling clone under the name `smart-solutions-course`. Run the suites in an isolated
 checkout with the physical robot and serial devices disconnected. The Hub tests can generate a
 viewer scene and attempt to open the camera and pressure ports configured in the Lab 2 layout.
+
+
+## Turvapiirid pärast 29.11.2026 muudatust
+
+Hubi tavakäivitus on simulatsioon. Varem kirjeldatud pärisroboti
+otseühendus ja vana `.mode` taastamine on peatatud kuni ühise lüüsi
+ning kohaliku loa sidumiseni. Hoidmisel jäävad J1–J3 lukku kuni
+ohutu ajapiiri stendikontrollini.
+
+Picker avaneb Hubi aadressil `/picker`. Eraldiseisva skripti `--check`
+kontrollib lahtrite paigutust. Kaamerapiltidele jääb varasem 20 000 000
+baidi JPEG-piir. Muud JSON-päringud on piiratud 64 KiB-ga.
+
+Three.js versiooni 0.160.0 moodulid pärinevad [npm-i ametlikust paketist](https://www.npmjs.com/package/three/v/0.160.0).
+Arhiivi SHA-512 kontrolliti registri `dist.integrity` väärtusega ja
+valitud failid kopeeriti muutmata kujul. [MIT-litsents](static/vendor/three/LICENSE).

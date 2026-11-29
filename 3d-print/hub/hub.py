@@ -4,16 +4,8 @@
     ../sim/.venv/Scripts/python.exe hub.py         # Windows, http://127.0.0.1:8020
     ../sim/.venv/bin/python hub.py                 # macOS/Linux
 
-Startup restores hub/.mode (Simulation if no valid mode was saved). Saved Real triggers a connection
-attempt to the arm. Connection, controller enable and the Hub's Motion gate are separate. Startup
-does not send Enable, and the Motion gate starts off.
-
-Simulation: an in-process MG400 (sim_robot.py). Real: the arm itself over TCP/IP (real_robot.py with the
-driver in mg400/, default 192.168.1.6, --robot-ip / --z-floor); no mg400-base server any more.
-The Hub refuses mode switches during an active Picker sequence. Everything the slot picker does (drive to a
-cell, layout editor, teach points, glass cycle, refit CSV, tool camera) runs unchanged on top of the
-selected robot; the hub adds the DobotStudio-style jog (Cartesian and joint), the live 3D view and
-the twin checks (sim/*.py) behind buttons.
+Every start uses Simulation. The shipped application has no Real gateway
+adapter. Tests use an injected backend and an injected local approval check.
 """
 import argparse
 import base64
@@ -34,7 +26,6 @@ VIEWER_DATA = SIM / "viewer" / "data"
 sys.path.insert(0, str(SIM))
 import mg400_kin as kin  # noqa: E402
 from sim_robot import SimRobot  # noqa: E402
-from real_robot import RealRobot, DEFAULT_IP, Z_FLOOR  # noqa: E402
 from workspace import Workspace  # noqa: E402
 
 CART_AXES = ("x", "y", "z", "r")
@@ -110,24 +101,31 @@ MOTION_PATHS = {"/api/goto", "/api/transfer", "/api/cycle/above", "/api/cycle/ru
 class Robots:
     """The robot the slot picker talks to: Simulation (in-process) or Real (the arm over TCP/IP), and the motion lock."""
 
-    def __init__(self, real, sim, mode_file=None):
-        # the last selected robot survives a hub restart (mode_file); motion always starts off
-        self.real, self.sim, self.mode_file = real, sim, mode_file
-        saved = mode_file.read_text().strip() if mode_file and mode_file.is_file() else ""
-        self._mode = saved if saved in ("sim", "real") else "sim"
+    def __init__(self, real, sim, confirm_real=None):
+        self.real, self.sim = real, sim
+        self.confirm_real = confirm_real
+        self._mode = "sim"
         self.armed = False
+        self.lock = threading.RLock()
 
     @property
     def mode(self):
         return self._mode
 
-    @mode.setter
-    def mode(self, mode):
-        self._mode = mode
-        if self.mode_file:
-            self.mode_file.write_text(mode)
-        if mode == "real":
-            self.ensure_connected()
+    @property
+    def real_available(self):
+        return self.real is not None and self.confirm_real is not None
+
+    def select_mode(self, mode, proof=None):
+        with self.lock:
+            if mode == "real" and (not self.real_available or not self.confirm_real(proof)):
+                raise ValueError("Real requires a new local approval from the shared MG400 gateway")
+            if self._mode == "real" and mode == "sim":
+                self.real.call("/disconnect")
+            self.armed = False
+            self._mode = mode
+            if mode == "real":
+                self.ensure_connected()
 
     def ensure_connected(self):
         """Real robot: open the TCP/IP link to the arm if it is down (no motion; Enable stays a click)."""
@@ -138,7 +136,10 @@ class Robots:
             pass          # server down or robot off: the top bar shows it and offers Connect
 
     def arm(self, on):
-        self.armed = bool(on)
+        if type(on) is not bool:
+            raise ValueError("armed must be a boolean")
+        with self.lock:
+            self.armed = on
 
     def motion_allowed(self):
         return self.armed
@@ -151,7 +152,8 @@ class Robots:
         return self.sim if self.mode == "sim" else self.real
 
     def call(self, path, body=None):
-        return self.current.call(path, body)
+        with self.lock:
+            return self.current.call(path, body)
 
 
 class Tests:
@@ -344,19 +346,16 @@ def scene_stale(lab):
     return not scene.exists() or (layout.exists() and layout.stat().st_mtime > scene.stat().st_mtime)
 
 
-WEBCAM_MAX_BYTES = 20_000_000   # a 4K JPEG is ~1-3 MB
+WEBCAM_MAX_BYTES = 20_000_000  # Preserve the original JPEG limit; JSON has a separate bound.
 
 
-def build(lab, port, mode_file=None, real=None, workspace=None):
+def build(lab, port, real=None, workspace=None, confirm_real=None):
     sys.path.insert(0, str(lab / "slot-picker"))
     import slot_picker as sp
 
     layout = sp.load_layout()
     sp.check_holders(layout["holders"], layout["types"])
-    real = real or RealRobot(speed_ratio=min(10, layout["motion"]["max_speed_ratio"]))
-    robots = Robots(real, SimRobot(speed_ratio=min(10, layout["motion"]["max_speed_ratio"])), mode_file)
-    if robots.mode == "real":
-        threading.Thread(target=robots.ensure_connected, daemon=True).start()
+    robots = Robots(real, SimRobot(speed_ratio=min(10, layout["motion"]["max_speed_ratio"])), confirm_real)
     seq = sp.Sequencer(robots, layout, sp.ToolCamera(layout["camera_port"]), sp.PressureMonitor(layout.get("pressure_port")))
     live = LivePose()
     zone = workspace or Workspace(HERE / "workspace.json", None)
@@ -403,7 +402,8 @@ def build(lab, port, mode_file=None, real=None, workspace=None):
                 s = robot_status()
                 pose = s.get("pose")
                 three = live.poses(*pose, pump=s.get("pump_mode") or "off") if pose and s.get("reachable") else None
-                return self._json(200, {"mode": robots.mode, "robot": s, "seq": seq.state, "motion": robots.arm_state(),
+                return self._json(200, {"mode": robots.mode, "real_available": robots.real_available,
+                                        "robot": s, "seq": seq.state, "motion": robots.arm_state(),
                                         "limits": {"max_speed_ratio": layout["motion"]["max_speed_ratio"],
                                                    "tool_r": layout["calibration"]["tool_r"]},
                                         "pose3d": three, "pose3d_error": live.error, "glasses_moved": live.glasses_moved,
@@ -428,9 +428,15 @@ def build(lab, port, mode_file=None, real=None, workspace=None):
             if (why := self._foreign(post=True)):
                 return self._json(403, {"error": why})
             try:
-                data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
-                reply = self._hub(self.path.split("?")[0], data)
+                if path == "/hub/webcam/frame":
+                    data = self._read_json(4 * ((WEBCAM_MAX_BYTES + 2) // 3) + 1024)
+                else:
+                    data = self._read_json()
+                with robots.lock:
+                    reply = self._hub(path, data)
                 self._json(200, {"ok": True, **(reply or {})})
+            except sp.RequestBodyError as exc:
+                self._json(exc.status, {"ok": False, "error": str(exc)})
             except (ValueError, KeyError, TypeError) as exc:
                 self._json(400, {"ok": False, "error": str(exc)})
             except Exception as exc:
@@ -443,11 +449,10 @@ def build(lab, port, mode_file=None, real=None, workspace=None):
                     raise ValueError("mode: sim or real")
                 if seq.state["busy"]:
                     raise ValueError("the robot is moving; stop it before switching")
-                robots.mode = mode
-                robots.arm(False)          # a new robot starts locked
+                robots.select_mode(mode, data.get("local_approval"))
                 return {"mode": mode}
             if path == "/hub/arm":
-                robots.arm(bool(data.get("armed")))
+                robots.arm(data.get("armed"))
                 return robots.arm_state()
             if path == "/hub/jog":
                 space, axis = data.get("space", "cart"), data.get("axis")
@@ -480,6 +485,8 @@ def build(lab, port, mode_file=None, real=None, workspace=None):
                     raise ValueError("Motion is off: turn on the Motion switch in the Jog tab first.")
                 if seq.state["busy"]:
                     raise ValueError("the robot is running a sequence; press STOP first")
+                if robots.mode == "real" and space == "joint" and axis in ("j1", "j2", "j3"):
+                    raise ValueError("Real J1–J3 hold is blocked until the stop timeout is verified")
                 status = seq.ready_status()
                 if space == "joint" and axis == "j4":     # J4 alone turns only R (R = J1 + J4)
                     space, axis = "cart", "r"
@@ -546,16 +553,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--port", type=int, default=8020)
     ap.add_argument("--lab", default=str(HERE.parent / "lab2"))
-    ap.add_argument("--robot-ip", default=DEFAULT_IP, help="MG400 address for Real (default %(default)s)")
-    ap.add_argument("--z-floor", type=float, default=Z_FLOOR, help="lowest Z the Real arm may go (default %(default)s)")
     ap.add_argument("--lab1-calibration", default=str(LAB1_CONFIG / "robot_calibration_pen.json"),
                     help="Lab 1 drawing calibration the work zone is written to (default %(default)s)")
     a = ap.parse_args()
     lab = Path(a.lab).resolve()
-    real = RealRobot(ip=a.robot_ip, z_floor=a.z_floor)
     zone = Workspace(HERE / "workspace.json", Path(a.lab1_calibration),
                      LAB1_CONFIG / "robot_calibration_air_pen.json")
-    handler, robots = build(lab, a.port, mode_file=HERE / ".mode", real=real, workspace=zone)
+    handler, robots = build(lab, a.port, workspace=zone)
     server = ThreadingHTTPServer(("127.0.0.1", a.port), handler)
     print(f"MG400 Station Hub on http://127.0.0.1:{a.port}  (lab {lab.name}, robot: {robots.mode}, motion off)")
     server.serve_forever()

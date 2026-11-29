@@ -82,6 +82,9 @@ $("#btnStop").onclick = stop;
 
 function renderState(s) {
   ui.state = s; ui.mode = s.mode;
+  const realMode = $(".mode [data-mode=real]");
+  realMode.disabled = !s.real_available;
+  realMode.title = s.real_available ? "Requires local approval" : "Shared MG400 gateway unavailable";
   setChecked($$(".mode button"), b => b.dataset.mode === s.mode);
   document.title = (s.mode === "real" ? "● " : "") + "MG400 Station Hub";
   const r = s.robot || {};

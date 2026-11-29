@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MG400 Station Hub</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/static/hub.css">
 </head>
 <body>
@@ -17,7 +15,7 @@
 
   <div class="seg mode" role="radiogroup" aria-label="Robot">
     <button id="modeSim" role="radio" data-mode="sim">Simulation</button>
-    <button id="modeReal" role="radio" data-mode="real">Real robot</button>
+    <button id="modeReal" role="radio" data-mode="real" disabled>Real robot</button>
   </div>
 
   <div class="robot-state">
@@ -181,8 +179,8 @@
 
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three": "/static/vendor/three/build/three.module.min.js",
+  "three/addons/": "/static/vendor/three/examples/jsm/"
 } }
 </script>
 <script type="module" src="/static/hub.js"></script>
