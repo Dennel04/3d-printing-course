@@ -9,8 +9,8 @@ Klaasihoidiku asendite ettepanek on A = jalad all (mudeli +Z üles), B = külg a
 | Versioon | Orientatsioon | 3MF / profiili viide | Slaiseri ajahinnang (min) | Slaiseri filamendihinnang (g) | Slaiseri tugi / brim (g) | Kihid ja koormussuund | Valik või kõrvalejätmise põhjus |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- |
 | O | A · +Z | [Lab 2 algne 3MF](../../lab2/glass-input-holder/3mf/glass-input-holder.3mf) | 41,97 | 28,19 | 0 / 0 | | Originaali asend. Slaiser hoiatas pikkade sildade eest. |
-| O | B · +X | | | | | | |
-| O | C · −Z | | | | | | |
+| O | B · +X | [O-B 3MF](../glass-input-holder/3mf/glass-input-holder-v3-O-B.3mf) | 92,25 | 36,92 | 9,08 / 0,21 | Ootab koormussuunda | Külili. Kitsas esimene kiht, 5 mm välisbrim ja orgaanilised toed. |
+| O | C · −Z | [O-C 3MF](../glass-input-holder/3mf/glass-input-holder-v3-O-C.3mf) | 64,33 | 31,36 | 3,61 / 0 | Ootab koormussuunda | Pesaservad all. Toed nelja pesa kohal. |
 | H | A · +Z | | | | | | |
 | H | B · +X | | | | | | |
 | H | C · −Z | | | | | | |
@@ -20,12 +20,16 @@ Klaasihoidiku asendite ettepanek on A = jalad all (mudeli +Z üles), B = külg a
 
 Lukusta üks seeria orientatsioon versiooni kohta ning kanna see enne printimist ennustusse ja proovide CSV-sse. Üheksa viilutust annavad asendivaliku. Üheksa füüsilist eksemplari on kolm kordust iga versiooni valitud asendis.
 
-## Notebooki tööplaan
+### Originaali viilutuse kontroll
 
-1. Transkribeeri orientatsioonitabel notebooki või eraldi CSV-sse ja kontrolli, et `variant + orientation_id` on kordumatu ja kõik üheksa kombinatsiooni on olemas. Võrdle PrusaSliceri aega ja tugimassi. Soovi korral arvuta originaali ristlõikepindala Z suunas ja seosta tulemused viilutaja rajavaatega.
-2. Loe [test.csv](../data/test.csv) pandas'ega. Kontrolli üheksat unikaalset `sample_id` väärtust, kolme proovi variandi kohta, valitud asendi ühtsust versiooni sees ja füüsilise katse unikaalset järjekorda. Tühjad mõõtmised jäävad puuduvaks. `planned` tähendab ootel. `failure`, `limit_reached` ja `invalid` tähendavad [protseduuris](../docs/test-procedure.md) kirjeldatud lõppseise.
-3. Tunnused ja ühikud tulevad veerunimedest. Kasuta `*_ok` väljadel `yes`/`no` ja `tested_at` väljal ISO 8601 aega koos nihkega. `revision` on CAD-i revisjon ja `test_setup_id` viitab fikseeritud protokollile. Lisa nihiku üksiknäidud ning koormuse ajalugu viidatud tõendfailidesse. Seo katsed STL-i ja tegeliku prindiprojektiga.
-4. Arvuta versiooni kaupa kehtivate katsete arv, prindiaegade ja masside keskmine ning min…max. Näita üksikuid mõõtmisi, tegeliku ja slaiseri aja erinevust, toe massi ning rikkejõude. Arvuta jõu keskmine ja vahemik mõõdetud rikkejõududest, tuues nende arvu välja. Näita `limit_reached` väärtusi alampiiridena ja põhjenda iga `invalid` katse. Kui rike tuvastati jõuastme järel, näita ka viimase läbitud astme väärtust. Puudulike andmetega ära tee samaväärse tugevuse järeldust.
-5. Kõrvuta ennustuse ja katse jõud ning rikkekohad. Kui sama rikkejõud mõlemal poolel on teada, arvuta hinnangu viga N ja protsentides. Rakenda eelnevalt kinnitatud tugevuse ja istuvuse vastuvõtureeglit ning koosta [lõppvõrdlus](../docs/design_comparison.md#tulemused).
+29.11.2026. PrusaSlicer 2.9.7 kasutas algse 3MF-i CORE One HF 0,4 mm profiili, Prusament PLA-d, 0,20 mm kihti, kaht perimeetrit ja 15% täidet. O-B pöörasin Y ümber −90° ja O-C X ümber 180°.
 
-Kodus saab notebooki laadimise, kontrollid ja graafikukoodi ette valmistada olemasoleva tühja malliga. Lisa mõõteandmed pärast füüsilisi katseid.
+- O-B toeta viilutuses hoiatas slaiser nõrga nakkumise ja pikkade sildade eest. Lisasin 5 mm välisbrim'i ja automaatsed orgaanilised toed alusplaadilt. Detaili esimene kontakt on ligikaudu 4,5 mm lai. Toed on külgedelt ligipääsetavad. Pärast eemaldamist kontrolli jalgu ja pesaääri.
+- O-C toeta viilutuses hoiatas slaiser õhus olevate silla kinnituspunktide ja pikkade sildade eest. Lisasin samad orgaanilised toed. Esimene kiht toetub laialt servadele ja vaheseintele. Toed on ligipääsetavad nelja pesa avast. Pärast eemaldamist kontrolli pesapõhju ja servasid selleks, et klaas istuks tasaselt.
+- Lõplikus viilutuses PrusaSlicer hoiatusi ei andnud. Ajad on **1 h 32 min 15 s** ja **1 h 4 min 20 s** normal mode'is. Kogukulu tuleb slaiserist. Toe ja brim'i massid arvutasin vastavate G-koodi radade ekstrusioonist PLA tihedusega 1,24 g/cm³. Eemaldamise ja nakkumise tegelik tulemus selgub prindil. Seeria asend on valimata.
+
+## Notebook
+
+Ava [analysis.ipynb](analysis.ipynb) Jupyteris ja käivita kõik lahtrid. Töövihik loeb [test.csv](../data/test.csv) ja [Fusioni printimiseelse prognoosi](../docs/simulation.md#ennustus-enne-printi). Täida `*_ok` väärtusega `yes` või `no`, `orientation_id` väärtusega A, B või C ja `tested_at` ISO 8601 ajana koos nihkega. Seo mõõduleht, rikkeviis, viimane läbitud jõuaste ning STL ja 3MF vastava proovi reaga. Töövihik kuvab mõõdetud rikkejõud ja jõupiirini jõudnud katsed eraldi.
+
+29.11 jooksis töövihik Jupyteris läbi üheksa `planned` reaga. Ajutised sünteetilised andmed kontrollisid aja säästu, Fusioni vea ja jõu alampiiri arvutusi, istuvuse loendust, kolme graafikut ning seitsme vigase sisendi tõrjumist.

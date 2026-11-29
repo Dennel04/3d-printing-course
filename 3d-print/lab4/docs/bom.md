@@ -2,6 +2,8 @@
 
 Esimesel päeval alusta laboris olevate osadega. Kontrolli iga rea tegelikku jääki ning kirjuta tellimusse puudujääk koos koguse, sobivuse ja põhjendusega. Ühelgi real pole veel kinnitatud ostukogust. [Moodle'i ühine tellimistabel](https://moodle.ut.ee/mod/url/view.php?id=1535601)
 
+29.11.2026 seisuga puudub siin kinnitus 27.11 tellimuse või laojäägi kohta. Kontrolli meeskonnalt tellimuse kannet ning laboris PLA jääki, kaalude ja jõuanduri saadavust, rakise kinnitusosi ning viienda klaasi ja lisapesade olemasolu. Kolm originaali kulutaksid sama orientatsiooni korral slaiseri järgi **84,57–110,76 g** PLA-d olenevalt asendist. H ja G kulu selgub pärast pilooti ja viilutust. [Originaali kolm viilutust](../notebooks/README.md)
+
 | Osa või vahend | Olemasolu alus | Kontroll või võimalik tellimus |
 | --- | --- | --- |
 | V3 klaasi sisendhoidik, 2 × 2 Gridfinity alus ja MG400 jaam | Lab 2 kasutas neid klaasi teisaldamisel. [Paigutus](../../lab2/docs/layout.md) | Tuvasta originaal ja leia piloodile eraldi eksemplar või prindi vajadusel algsest 3MF-ist üks asendus. Kontrolli, kas jaama töövoogu saab hoida töös teise hoidikuga. |

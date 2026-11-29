@@ -2,8 +2,11 @@
 
 **TODO enne detaili valiku kinnitamist.** Kontrolli hariduslitsentsi, Generative Designi tööruumi ja uuringu lahendamise ligipääsu. Seadista uuring pärast [originaali mõõtmist ja pilooti](test-procedure.md#2-koormus-ja-originaali-piloot). Salvesta kasutatud Fusioni versioon, uuringu ID ja arhiiv.
 
+29.11.2026 kontrollisime kohalikku keskkonda. Fusioni rakendust ei leitud. [Lab 3 Fusioni skript](../../lab3/tool/fusion/Lab3Tool/Lab3Tool.py) on olemas ja vajab Fusioni `adsk` käituskeskkonda. See impordib Lab 3 koostu. Lab 4 jaoks piisab olemasoleva F3D avamisest ja tööruumide käsitsi kontrollist. [Autodeski Scripts and Add-Ins juhend](https://help.autodesk.com/cloudhelp/ENU/Fusion-Model/files/SLD-MANAGE-SCRIPTS-ADD-INS.htm)
+
 | Sisend | Klaasihoidiku v3 seadistus |
 | --- | --- |
+| Teljestik | Kasuta originaali kohalikku teljestikku millimeetrites. XY-null on 2 × 2 hoidiku keskel. +Z suund on jalgadest pesade poole. Põhiplaadi alumine tasand on mudelis Z = 0 ja pesapõhi Z = 4 mm. Tähista rakise vastavad suunad piloodis. |
 | Preserve Geometry | Säilita nelja pesa põrandad, seinte kontaktvööd ja sissejuhtivad servad ning kõigi jalgade kontaktpinnad. Jäta säilitatavale geomeetriale piisav materjalikiht ja piisav ühenduspind uue kehaga. Seo need [liidesemõõtudega](analysis_original.md#klaasihoidiku-lähtegeomeetria-ja-print). |
 | Obstacle Geometry | Modelleeri klaaside täisümbrised koos paigalduseks vajaliku vaba ruumiga, iminapa liikumisümbris, ruudustiku soklid, naaberhoidikud ja ligipääs detaili väljatõstmiseks. Kui detailivalik muutub, lisa vastava tööriista süstla vahetustee, voolikud, UV-koonuse vaba ruum ja kaamera vaateväli. |
 | Lubatud kuju | Kontrolli uuringu väljundeid originaali paigaldusümbrise suhtes ja kasuta vajaduse korral ümbrist piiravaid keelukehi. Lähtemahu võib teha originaali liideste vahelisest põhjast. |
@@ -20,3 +23,5 @@
 4. Ekspordi valitud tulemus Fusioni disainina. Viimistle liited ja tee tulemist prinditav keha. Kontrolli ristlõikeid ja liideseid ning käivita lõplik simulatsioon ja viilutus just sellel kehal. Salvesta lähteuuring, lõppkeha, STL, 3MF ja pildid.
 
 **Täita pärast uuringut.** Kuupäev, uuringu ID, kandidaate kokku, valitud ID, prindiaeg ja tugi, kontrollitud liidesed, puhastamisel tehtud muudatused ning arhiivi ja piltide viited.
+
+**Fusionis käsitsi.** Enne pilooti ava oma kontoga F3D ja kontrolli Simulationi, Generative Designi ning vajadusel `Utilities → Scripts and Add-Ins` akna saadavust. Pärast pilooti lukusta liidesed töökoopias, loo H ja G ning rakenda mõõdetud koormus ja ühine Static Stress seadistus. Kontrolli lahendamise õigust ja maksumust enne pilvelahenduse käivitamist. Ekspordi originaal koos H-ga ja G Fusioni arhiivina ning valitud tahkised STL-ina. [Disainide võrdlus](design_comparison.md) · [Ühine simulatsioon](simulation.md)

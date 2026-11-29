@@ -4,11 +4,11 @@
 
 Lühenda ühe kasutuses oleva prinditud detaili prindiaega või paranda üht teist ülesandes lubatud mõõdikut. Võrdle sama detaili originaali, käsitsi ümber tehtud versiooni ja Fusioni generatiivset versiooni. Kinnita valik meeskonnaga esimesel tööpäeval. [Kohalik ülesandekoopia](assignment-EST.md) · [Täielik ametlik ülesanne](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/3D%20printing/3D%20Printing%20%5BLab%204%5D%20EST.md) · [Ametlik kokkuvõte](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/3D%20printing/3D%20Printing%20%5BLabor%204%20kokkuv%C3%B5te%5D%20EST.md)
 
-## Seis 15.11.2026
+## Seis 29.11.2026
 
 Soovitus on **Lab 2 klaasi 2 × 2 Gridfinity sisendhoidik** (`glass-input-holder`, v3) ja mõõdik **lühem prindiaeg sama tugevuse juures**. Hoidikul on Fusioni lähtefail, STL ja PrusaSliceri projekt ning robot on nelja pesa kaudu klaasi teisaldanud. Valik on esialgne, kuni meeskond on tuvastanud füüsilise v3, mõõtnud töökoormuse suuruse ja suuna, teinud originaalil pilootkatse ning kinnitanud Fusionis Generative Designi tööruumi ja uuringu lahendamise ligipääsu. [Kandidaadid ja originaal](docs/analysis_original.md) · [Fusioni ligipääs](docs/generative_setup.md)
 
-**TODO.** Kinnitada detail, mõõdik, katsepiirid ja tellimisvajadus. Teha Lab 4 füüsilised mõõtmised, piloot, mõlemad uued disainid, kolme versiooni simulatsioonid ja kaheksa ülejäänud viilutust. Printida ja katsetada üheksa eksemplari ning valida ja paigaldada võitja. Vahetuse aeg ja andmevorming ootavad seotud meeskondade kokkulepet.
+Originaali kolme asendi viilutused, [Z-ristlõiked](docs/analysis_original.md#ristlõiked-mudeli-z-teljel) ja [analüüsi töövihik](notebooks/analysis.ipynb) on olemas. H ja G kuut viilutust saab teha pärast pilooti ja disainide valmimist. Füüsilised mõõtmised, koormus, Fusioni ligipääs, seeria orientatsioonid, simulatsioonid ja vahetus on ootel. Ühine 27-väljaline kirje on tarkvaras teostatud ja ootab osapoolte lõplikku kinnitust. [Viilutused](notebooks/README.md) · [Integratsioon](docs/integration.md)
 
 ## Kontrollnimekiri
 
@@ -40,10 +40,12 @@ Täida punktid koos kuupäeva ja tõendiviitega. Allolevad 14 punkti järgivad [
 
 ## Tööjärjekord
 
-1. **Lab 4 esimene tööpäev.** Kontrolli Fusioni ligipääsu ja riiulivarusid ning märgi puudujäägid. Mõõda originaal ja töökoormus ning tee pilootkatse. Kinnita saadud andmete põhjal detail ja mõõdik. Lepi kokku katseseeria aeg ja võimalik hilisem vahetus. [Katse](docs/test-procedure.md) · [BOM](docs/bom.md) · [Integratsioon](docs/integration.md)
-2. **Kodus, pärast pilooti.** Ava Fusioni töökoopia, lukusta liidesed ja tee käsitsi variant ning generatiivne uuring. Käivita kolme versiooni võrreldav simulatsioon. PrusaSliceris viiluta 3 × 3 orientatsiooni ja salvesta valikud koos 3MF-idega. Kirjuta ennustused enne võrdlusseeria printi. Pythonis/Jupyteris valmista ette failide ja arvutuste kontroll. [Disainid](docs/design_comparison.md) · [Analüüs](notebooks/README.md)
-3. **Laboris.** Prindi, kaalu ja mõõda üheksa eksemplari ning katseta neid samas rakises. Võrdle prognoosi ja mõõtmist. Paigalda võitja kokkulepitud ajal, kontrolli sõltuvusi ja teavita seotud laborite meeskondi.
+1. **Enne ümberjoonistamist.** Tuvasta füüsiline originaal v3 ning kaalu ja mõõda selle liidesed. Kinnita mõõdik, Fusioni ligipääs, lubatud katsejõud ja töökorras rakis. Enne robotiga katsetamist kinnita kogu liikuv mass suurima koormaga (≤500 g). Mõõda töökoormuse väärtus, suund ja rakenduskoht. Tee originaalil pilootkatse ning kinnita rikke ja jääkdeformatsiooni piir. Kontrolli varusid ning 27.11 tellimuse seisu. [Katse](docs/test-procedure.md) · [BOM](docs/bom.md)
+2. **Pärast pilooti.** Tee Fusionis H ja G samade liidestega. Lõpeta üheksa viilutuse võrdlus, vali kolm seeria asendit ning salvesta võrreldavad simulatsioonid ja kuupäevaga ennustused enne põhiseeria printi. Valmista Fusioni arhiivid, STL-id ja 3MF-id. [Disainid](docs/design_comparison.md) · [Analüüs](notebooks/README.md)
+3. **Võrdlusseeria ja paigaldus.** Prindi, kaalu, mõõda ja katseta samas rakises 3 × O, 3 × H ja 3 × G. Originaali piloot ja kolme O-proovi tulemused on eraldi tõendid. Võrdle ennustust mõõtmisega, vali võitja ja kontrolli selle istuvust, liideseid ning koordinaate. Paigalda võitja katsete vahel ja edasta konfiguratsioon Andmehõive ning Nutikate Lahenduste meeskonnale. [Integratsioon](docs/integration.md)
 4. **Kaitsmine.** Lisa allikfailid, viilutusprojektid ja pildid. Lingi skeemi või simulatsioonipildi juurest muudetava lähtefailini. Näita 15 minuti jooksul kolme versiooni ja tee üks katse robotil.
+
+Ühenda Lab 3-ga tegeliku tööriista maksimaalse liikuva massi, nelja nihke, kaamera vaatevälja ja lähenemistee kontroll, kui mõlemad katsed kasutavad sama paigaldatud koostu. Kui Lab 4 jõurakis lisab liikuvat massi või muudab asendit, kontrolli selle konfiguratsiooni eraldi. Lab 3 v1 R50 marsruudi 1064 diskreetset punkti on CAD-i kontroll. Füüsilised punktid ja koormus selguvad jaamas. [Lab 3 CAD-kandidaat](../lab3/tool/README.md#liikumine-kaksikus)
 
 ## Tulemused
 
@@ -62,3 +64,9 @@ Lisa iga töösessiooni järel uus sissekanne koos kuupäeva, osalejate, töö, 
 **15.11.2026 · avaldamiseelne audit (Codex)**
 
 - Võrdlesin 14 kontrollpunkti õppejõu täistekstiga ja täpsustasin Fusioni ligipääsu kontrolli, viilutuse hinnangute ning lõpetamata tööde seisu.
+
+**29.11.2026 · kodune ettevalmistus (Codex)**
+
+- Arvutasin originaali ristlõiked ning säilitasin uued O-B ja O-C PrusaSliceri projektid. Ajahinnangud on 1 h 32 min 15 s ja 1 h 4 min 20 s.
+- Lisatud on üheksa eksemplari analüüsi notebook ja avaldatud 27-väljalise kirje põhjal täpsustatud CAD-i vahetuslogi. Viienda klaasi jaoks on teada üks geomeetriliselt võimalik kalibreerimiskast. Teise suuna lisapesa ja mõlema füüsiline sobivus vajavad kinnitamist.
+- Ootel on töökoormuse mõõtmine ja originaali piloot. H ja G tulevad pärast pilooti. [Ristlõiked](docs/analysis_original.md#ristlõiked-mudeli-z-teljel) · [Viilutused ja notebook](notebooks/README.md) · [Vahetuslogi](docs/integration.md)

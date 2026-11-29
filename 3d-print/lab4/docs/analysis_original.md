@@ -25,11 +25,27 @@
 | Prindiaeg | PrusaSlicer 2.9.7 ajahinnang algsest 3MF-ist 15.11 oli **41 min 58 s** (41,97 min, normal mode). | Salvesta katseseerias printeri tegelik aeg sama algus- ja lõpukriteeriumi järgi. |
 | Mass ja tugi | PrusaSliceri hinnang algse 3MF-i põhjal oli **28,19 g** filamenti, **0 g** tuge ja **0 g** brim'i. Slaiser hoiatas pikkade sildade eest. | Vaata piloodis üle originaali sildade alapind. Kaalu puhastatud detail ja märgi kaalu eraldusvõime. Registreeri teistes asendites tugi ning brim eraldi. |
 | Nõrk koht | Lab 2 protokoll kinnitab klaasi ülekannet ja hoidiku tagasipanekut. V3 purunemise või kulumise koht on kaardistamata. | Vaata üle valgeks tõmbunud alad, praod, jalgade juured, pesaõlad ja vaheseinad. Märgi, mida nägid ja milline on arvutuslik pingekoht. |
-| Vähe koormatud materjal | Võimalikud alad on põhja ja välisraami osad väljaspool mõõdetud koormuse teed. | Kontrolli ristlõiget ja pingejaotust enne materjali eemaldamist. Vaata võimalusel kihi ristlõikepindala Z järgi, et hinnata, millisel kõrgusel kulub enim materjali ja aega. |
+| Võimalik vähendamisruum | Suurim ristlõige on põhiplaadis (Z 0…4 mm). | Enne materjali eemaldamist kontrolli mõõdetud koormuse teed ja pingejaotust. |
 
 Korda digitaalset hinnangut, avades seotud 3MF-i PrusaSlicer 2.9.7-s ja käivitades **Slice now** algse profiili ja paigutusega. Hinnang pärineb G-koodi väljadest `estimated printing time (normal mode)` ja `total filament used [g]`. Tegelik aeg ja mass selguvad katseseerias.
 
 [Lab 2 CAD-mõõdud ja piirid](../../lab2/docs/cad-measurement-review.md) · [Lab 2 liinipaigutus](../../lab2/docs/layout.md)
+
+## Ristlõiked mudeli Z-teljel
+
+![V3 klaasi sisendhoidiku ristlõikepindala kohaliku Z järgi](original-cross-sections.png)
+
+Lõikasin suletud v3 STL-võrku horisontaalselt 0,05 mm sammuga. Tabeli mahud sain pindala integreerimisel võrgutippude Z-tasemete vahel. Summa **59,45 cm³** kattus sõltumatu STL-i mahuarvutusega. See on täiskeha CAD-maht.
+
+| Z (mm) | Geomeetria | Pindala näited (mm²) | Maht (cm³) |
+| --- | --- | ---: | ---: |
+| −4,75…0 | Gridfinity jalad | 5 124 (−4,65) → 6 776 (−0,10) | 27,46 |
+| 0…4 | Põhiplaat | 6 960 | 27,84 |
+| 4…5,5 | Pesaservad ja vaheseinad | 2 778 (4,10) → 2 720 (5,40) | 4,15 |
+
+Jalgade ja põhiplaadi tsoonid annavad kokku ligikaudu 93% täiskeha mahust. Põhiplaat annab nelja millimeetri jooksul kõige suurema lõikepindala. Vaata sealt esmalt, kas pärast koormuse mõõtmist jääb liidestest ja jõuteest välja ruumi geomeetria muutmiseks. Prindiaeg sõltub ka perimeetritest, täitest, kiirusest ja tugedest.
+
+Lukusta neli jala istu- ja külgpinda ning nelja pesa põrandad, külgseinad, sissejuhtivad servad ja keskmed. Jäta klaasi tõstmiseks ja väljavõtmiseks vaba ruum. Võimalikud pingekohad on jalgade juured, pesa sisemised nurgad ning vaheseina üleminek plaadiks. Need on geomeetriahüpoteesid. Lab 2 kinnitas 12/12 ülekannet, V3 rikkeviis ja -jõud ootavad pilooti. [Katsetabel](../../lab2/docs/refit_test.csv)
 
 ## Füüsilise originaali kanne
 

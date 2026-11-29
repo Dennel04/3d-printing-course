@@ -14,22 +14,38 @@ Kui flantsi küljes tööriist vahetub, mõõda samast referentsist **iminapa ke
 2. Lõpeta või peata käimasolev töövoog ning fikseeri vana versiooni viimane lõpetatud tsükkel. Kohalik operaator keelab roboti enne füüsilist vahetust ja hoiab operaatori luku kontrolli all. Märgi tegelik vahetuse hetk ISO 8601 kujul koos ajavööndi nihkega (Europe/Tallinn), jaama ning meeskonna tunnus ja vahetuse teinud isik. Kui tsükkel katkeb, märgi selle ID ja staatus.
 3. Tee esmane kontroll aeglaselt, fikseeri katselised kontrolltsüklid ja leia uue versiooni esimene heaks kiidetud tsükkel pärast kontrolli. Lisa vahetuslogisse paigutuse, kalibreerimise, tööriista ja töövoo tunnused ning kõik muutunud koordinaadid. Jätka andmekogumist pärast osapoolte kinnitust.
 
-## Andmehõive L4 · „Masin, mis mõõdab ise“
+## Andmehõive ja Nutikate Lahenduste ühine kirje
 
-Ülesanne ütleb, et üks tsükkel annab ühe kirje ja vähemalt 300 tsüklit jõuab andmestikku. Tilgad lähevad tilgaplaadile ja viis klaasi ringlevad hoidikute vahel. Anna Andmehõivele meeskond, jaam, vana ja uus detailiversioon, vahetuse aeg, vana konfiguratsiooni viimane ja uue esimene kehtiv `cycle`, kontroll- või katkestatud tsüklid ning muutunud tööriista, kaamera ja paigutuse andmed. Märgi samal ajal toimunud otsiku, süstla, rõhu, retsepti või töövoo muudatused. Säilita rõhukõverate, piltide ja märgete seosed. Võrdluses rühmita kirjed versiooni järgi ning jäta ümberseadistuse tsüklid eraldi. [Andmehõive ametlik Lab 4](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/Data%20Acquisition/Data%20Acquisition%20%5BLab%204%5D%20EST.md)
+Jaam ja vastuvõtja kasutavad sama 27 välja validaatorit. Leping on `PROPOSED`: kõik osalevad meeskonnad peavad versiooni enne päristsükleid kinnitama. Andmehõive on avaldanud pildimõõtmise, tsükliadapteri, regressiooni ja tagasiside ning kontrollinud sünteetiliste kirjetega jaama validaatorit, puhvrit ja vastuvõtjat. Nutikate Lahenduste kodukatses jõudis vastuvõtjasse 500 unikaalset sünteetilist kirjet 501 saatmiskatsega ning töövoo taasesitus andis 20/20 sama tulemust. Need katsed katavad tarkvara. Füüsiline töövoog ja mõõteandmed on ootel. [Andmehõive integratsioon](https://github.com/Dennel04/data-acquisition-course/blob/4a89c508aaa0cf56a02cb4db1dc1b08145280d6c/data-acquisition/lab4/docs/integration.md) · [Nutikate Lahenduste tõendid](https://github.com/Dennel04/smart-solutions-course/blob/b0f22ef1e94f52304eb5b217d60ecf9f5c341f79/smart-solutions/lab4/evidence/home-tests.md)
 
-## Nutikad Lahendused L4
+| Kirje väli | Seos CAD-i vahetuslogiga |
+| --- | --- |
+| `team`, `station_id`, `cycle` | Püsiv tsüklivõti. Samas jaamas märgivad `last_old_cycle` ja `first_new_cycle` versioonipiiri, nende tuletamisel kasuta tsükli numbrit ja tegelikku algusaega. |
+| `t` | Tsükli algus UTC-s, ISO 8601 lõputähisega `Z`. Teisenda vahetuse `changed_at` samale UTC ajajoonele. Kordussaatmine võib toimuda hiljem. |
+| `cad_config_id` | Viide seansi konfiguratsioonile, mis kehtis selle tsükli ajal. Registreeri vana ja uus tunnus koos versiooni, eksemplari, tööriista, kaamera, paigutuse ja kalibratsiooniga. |
+| `workflow_version` | Sama salvestatud töövoo versioon või commit, millele viitab logi `workflow_id`. `workflow_id` näitab töövoogu ja `workflow_version` selle kindlat revisjoni. |
+| `schema_version` | Ühise kirje kokkulepitud versioon. Detaili vahetus üksi seda ei muuda. |
 
-Lepi Andmehõive ja Nutikate Lahendustega enne esimese kirje saatmist kokku `docs/record.md` kirje kuju. Ülesandes kasutatud väljad `team`, `cycle` ja `t` annavad seosele lähtepunkti. Töövoo salvestaja, operaatori lukk, puhver ja ühine andmebaas peavad säilitama selle seose ka hilinenud kirjete ja kordussaatmise puhul. Kasuta kirje tsükli aega ning kokkulepitud tsüklivõtit. Andmebaasi saabumisaeg võib olla hilisem. [Nutikate Lahenduste ametlik Lab 4](https://github.com/KKallas/Narva-subjects/blob/main/EST/2026-27/Smart%20Solutions/Smart%20Solutions%20%5BLab%204%5D%20EST.md)
+Kasuta identifikaatorites kuni 64 ASCII märki. Esimene on täht või number, ülejäänud võivad olla ka punkt, sidekriips või alakriips. Kinnita osapooltega tunnused ja seansi metaandmed enne päristsüklit. [Andmehõive kirje](https://github.com/Dennel04/data-acquisition-course/blob/4a89c508aaa0cf56a02cb4db1dc1b08145280d6c/data-acquisition/lab4/docs/record.md) · [Nutikate Lahenduste kirje](https://github.com/Dennel04/smart-solutions-course/blob/b0f22ef1e94f52304eb5b217d60ecf9f5c341f79/smart-solutions/lab4/docs/record.md) · [Validaator](https://github.com/Dennel04/smart-solutions-course/blob/b0f22ef1e94f52304eb5b217d60ecf9f5c341f79/smart-solutions/lab4/src/record.py)
 
-**Ettepanek ühisele kirjeldusviisile.** Pea vahetuslogi ja seo see kirjetega kokkulepitud meeskonna/jaama/tsükli võtmega. Kasuta igal tsüklil detailiversiooni välja ainult siis, kui osapooled lisavad selle ühisesse skeemi enne selle lukustamist. Vahetuslogis võiksid olla järgmised väljad.
+### Vahetuslogi mall
+
+Täida järgmine kanne pärast tegelikku vahetust. Väljad jäävad samaks. Lisa logi viidatud seansi metaandmetesse allpool toodud tunnused. Hoia kontroll- ja katkestatud tsüklid eraldi katseseeriast. [Nutikate Lahenduste integratsioon](https://github.com/Dennel04/smart-solutions-course/blob/b0f22ef1e94f52304eb5b217d60ecf9f5c341f79/smart-solutions/lab4/docs/integration.md)
 
 | Väli | Sisu |
 | --- | --- |
 | `team`, `station_id`, `part_id` | Meeskond, jaam ja vahetatud osa püsitunnus |
 | `old_revision`, `new_revision`, `sample_id` | Vana ja uus versioon ning paigaldatud eksemplar |
-| `changed_at`, `operator` | Tegelik vahetushetk koos ajavööndi nihkega ja teostaja |
-| `last_old_cycle`, `first_new_cycle`, `check_cycles` | Andmeseeriate piir ning kontrolli või katkestuse tsüklid |
-| `workflow_id`, `layout_ref`, `offsets_ref`, `verification_ref` | Töövoo versioon, ruudustiku ja õpetatud punktide viide, nihkekirje ning kontrolltõend |
+| `changed_at`, `operator` | Tegelik ISO 8601 vahetushetk koos Europe/Tallinn nihkega ja teostaja |
+| `last_old_cycle`, `first_new_cycle`, `check_cycles` | Viimane vana ja esimene heaks kiidetud uus tsükkel ning kontrolli või katkestuse tsüklid koos olekuga |
+| `workflow_id`, `layout_ref`, `offsets_ref`, `verification_ref` | Töövoo viide, kinnitatud paigutuse ja õpetatud punktide viide, nihkekirje ning kontrolltõend |
 
-Kinnita koos vahetusaken, viienda klaasi paigutus, tsüklivõti ja ajavööndi kuju, versiooni sidumine ühise kirjega ning see, kes peatab ja taaskäivitab töövoo.
+Seansi metaandmetesse märgi vana ja uus `cad_config_id`, kummagi detaili revisjon ja eksemplar, tööriista ja kaamera versioonid, `frame_id`, `layout_ref`, `calibration_id`, `offsets_ref` ning `workflow_id` ja sellele vastav `workflow_version`. Sama logikirje seob mõlema konfiguratsiooni oma tsüklipiiridega. `sim-transfer-v1.json` näitab väljade kuju (`frame_id`, `layout_ref`, `cad_config_id`, `calibration_id`, `version`). Selle `sim-only` konfiguratsioon ja poosid kuuluvad virtuaalsele jaamale. [Sünteetiline töövoog](https://github.com/Dennel04/smart-solutions-course/blob/b0f22ef1e94f52304eb5b217d60ecf9f5c341f79/smart-solutions/lab4/workflows/sim-transfer-v1.json)
+
+## Viies klaas
+
+Andmehõive viies klaas peab mahtuma ringlusse ka pärast sisendi ja väljundi rollivahetust. Lab 2 paigutuses on sisendil ja väljundil kummalgi neli sobivat pesa. Töökoht E+2 on kasutuses. Oranži hoidiku STL-i lõikes on aku/Atomi pesad 24,6 mm laiad, seega 30 mm klaas neisse ei mahu. `layout.json` seob hoidikutega 17 ruutu 70-st. Ülejäänud 53 on ruudustiku vabad kohad, mille kasutatavus sõltub rakisest ja liikumisteest. Lab 3 CAD kasutas F+2 ja F+3 topsi ning otsikupargi takistustena. [Lab 2 paigutus](../../lab2/docs/layout.md) · [Oranži hoidiku STL](../../lab2/ready-parts-input-holder/stl/ready-parts-input-holder.stl) · [Lab 3 kandidaat](../../lab3/tool/README.md#liikumine-kaksikus)
+
+Olemasolev 1 × 1 kalibreerimiskast F−2 on ainus leitud lisapesa, mille 37 × 37 mm CAD-ava mahutab 30 × 30 mm klaasi. Sügavus, põhjarist ja asend võivad mõjutada napa ligipääsu ning klaasi stabiilsust. Ühest lisapesast ei piisa kahe viiekohalise suuna jaoks. Põhihoidikut ega tööpaigutust pole muudetud. [Kalibreerimiskasti STL](../../lab2/gridfinity-calibration/stl/gridfinity-calibration.stl)
+
+**Avatud küsimus.** Kas laboris on kaks kasutatavat 1 × 1 37 mm kasti, millega teha kummalegi suunale lisapesa ilma kalibreerimist segamata? Kui on, kontrolli mõlemas kastis klaasi istumist, haaramist, kaameravaadet ja vaba liikumisteed enne töövoo ega koordinaatide muutmist.
