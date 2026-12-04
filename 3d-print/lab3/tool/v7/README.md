@@ -19,6 +19,7 @@
 | Kaust/fail | Sisu |
 |---|---|
 | [step/mg400-tool-v7.step](step/mg400-tool-v7.step) | Koost: prinditud osad, õpetaja klapikoost, süstal, voolikud, napp, kaamera |
+| [fusion/mg400-tool-v7.f3d](fusion/mg400-tool-v7.f3d) | Fusioni arhiiv: STEP-koost imporditud Fusionisse, 22 komponenti ([eelvaade](fusion/mg400-tool-v7.png)) |
 | `step/*.step` | Iga prinditud osa eraldi (koostu koordinaadistikus) |
 | `stl/*.stl` | Prinditud osad **prindiasendis** (pea ja adapter pööratud 180°) |
 | [3mf/Lab3_tool_orange.3mf](3mf/Lab3_tool_orange.3mf) | Oranž PLA: kronstein, pea, klapiadapter |
@@ -62,4 +63,5 @@ python src/fea.py <väljund> <fea-kaust> 3.0
 - [ ] O-rõnga mõõt komplektist ja soone kontroll (praegu 11 × 2,5).
 - [ ] LED-plaadi paksus (CAD-is 1,7 mm) ja LED-i ning jahuti mass.
 - [ ] Klapi avade tähistus kontrollitud: 2 → süstal, 1 → toide, 3 → väljalase.
-- [ ] Fusioni arhiiv (`.f3d`) STEP-koostust.
+- [x] Fusioni arhiiv (`.f3d`) STEP-koostust.
+  - 04.12.2026: [fusion/mg400-tool-v7.f3d](fusion/mg400-tool-v7.f3d). STEP imporditi Fusionisse, mis tegi 22 komponenti. Kehad on lihtsad, ajalugu ega parameetreid neil pole. Muutmine käib `src/build_v7.py` kaudu.
