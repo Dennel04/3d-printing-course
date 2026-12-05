@@ -5,6 +5,7 @@
 ## Mis muutus võrreldes v1-ga
 
 - **Süstlapea `Head_v4`:** ühes tükis, tääkliide kahe riiuliga. Süstla sõrmeääred lähevad võtmeavast läbi ja jäävad veerandpöördega riiulitele. Laes on O-rõnga kork (soon 11 × 2,5 rõnga jaoks) ja 4 mm vooliku pistik- ja liimiava. Prinditakse lagi all.
+  - 05.12.26 parandus: M3 keermepukse ega pikemaid kruvisid polnud, ainult M4×12. Pea asendati `Head_v5`-ga M4×12 kruvidele, mis keeravad otse kronsteini; vt [v8](../v8/README.md). Kronstein jääb v7 omaks.
 - **Kronstein `Bracket_v3`:** flantsiplaat, süstla alumine juhik ja sammas, mille külge kinnituvad pea ja klapp. Prinditakse lapiti. UV-haru keskel on Ø32 mm ava, mis vähendab massi.
 - **Klapp:** kasutatakse õpetaja koostu `Solenoidklapi kinnitus.f3z`, mis ripub `Valve_adapter` plaadi all tagurpidi. Poldid on tõmbes ja prinditud osad surves. Teistes mõõtudes on poldid M4×40 asemel **M4×45**. Mutripesad on ISO 4032 M4 mutrile (7 mm võtmeava). Klapi mähis on suunatud väljapoole, sest teistpidi tabaks see roboti küünarvart. Adapter kinnitub sambale 2 × M4×16 poldiga. Õpetaja kinnitus ja klamber prinditakse tema failist, neid siin pole.
 - **UV-lambi hoidik `UV_lamp_holder_v3` ja kinnitusraam `UV_lamp_keeper`:** must PLA.
