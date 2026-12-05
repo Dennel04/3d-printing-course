@@ -31,6 +31,7 @@ Kontrollimata: õpetaja klapikinnitus, klamber ja klapi korpus, sest `Solenoid s
 ## Kontrolli füüsiliselt
 
 - Kas M4 haarab prinditud Ø4,0 augus. Prinditud auk tuleb tavaliselt veidi väiksem, aga see tuleb järele proovida. Kui kruvi pöörleb tühjalt, peab kronsteini uuesti printima Ø3,4 mm juhtaukudega: TODO — waiting for physical test.
+  - 05.12.26 tulemus: pea on prinditud ja kinnitatud. M4×12 sai kronsteini aukudes pidama alles siis, kui auku pandi väikesed filamenditükid. Ilma nendeta Ø4,0 auk M4 jaoks ei sobi. Kui kronstein kunagi uuesti prinditakse, tee augud Ø3,4 mm juhtaukudeks.
 - Kas kruvipea mahub Ø8,2 süvendisse ja kas võti ulatub 14,5 mm sügavusele: TODO — waiting for physical test.
 - Pea kaal: TODO — waiting for physical measurement.
 
@@ -38,6 +39,7 @@ Kontrollimata: õpetaja klapikinnitus, klamber ja klapi korpus, sest `Solenoid s
 
 - 05.12.26: Raimo avas pea PrusaSlicer'is v7 profiiliga ja alustas printimist. Prindiasend on lagi all, vooliku pistik laual; kruvisüvendid avanevad laua poole. Toed on väljas. Käsurealt sama profiiliga lõigatud kontrollprint andis 15,5 g ja umbes 35 min. Raimo enda G-koodi repos ei ole.
 - Prindi tulemus: TODO — waiting for physical test.
+  - 05.12.26: pea prinditi ja kinnitati kronsteini külge (vt eespool, filamenditükid aukudes).
 
 ## Failid
 
