@@ -30,6 +30,7 @@ iminapp ←(4 mm)─ R
 - **Voolikupesad:** kolm 4 mm vooliku pesa plaadi peal, iga Ø4,15 × 10 mm. Pesas on vooliku stopper, kaks hermeetikurõngast ja Ø5,6 × 2 mm sissepääsusüvend Loctite'i või silikooni jaoks. Pesad on klapi poltide vahelistes vabades sektorites: R 270°, P 150°, A 30°, 6,5 mm keskmest. Pesade vahe on 11,3 mm ja kaugus mutripesast ~12,6 mm. Tähed R, P, A on graveeritud plaadi pinnale.
 - **Klapi pind** on tasane ja tihendatakse hermeetikuga. Õhuke kiht, et hermeetik ei sulgeks 0,9 mm avasid ega ühendaks naaberavasid.
 - **Printimine:** plaadi pealispind laual, nagu v7 adapter. Toed on väljas. Üle 45° üleulatusi on 313 mm²: mutri-, sissepääsu- ja pesade laed (4–8 mm sillad), tihvtide tilgakujulised alumised servad ja juhtaukude laed. v7 profiiliga lõigatud: 15,6 g, umbes 47 min.
+  - 05.12.26 parandus: prinditakse **5 perimeetri ja 20 % gyroid täidisega**: 20,2 g, umbes 59 min. 100 % täidis andis 29,5 g. Õhk puutub ainult kanalite ja pesade seinu, ning 5 perimeetrit (~2,2 mm) teeb need täiesti tahkeks; täidis on õhust eemal. Gyroid on jäik igas suunas. Hermeetilisuse otsustavad klapi pinna ja pesade tihendus ning lekkekatse.
 
 ## Kontrollitud CAD-is (05.12)
 
@@ -57,6 +58,7 @@ iminapp ←(4 mm)─ R
 |---|---|
 | [step/Valve_holder_v1.step](step/Valve_holder_v1.step) | Hoidik koostu koordinaadistikus |
 | [stl/Valve_holder_v1.stl](stl/Valve_holder_v1.stl) | Hoidik prindiasendis (pööratud 180°, plaadi pealispind laual) |
+| [3mf/Valve_holder_v1_5per_20gyroid.3mf](3mf/Valve_holder_v1_5per_20gyroid.3mf) | PrusaSlicer projekt: v7 profiil + 5 perimeetrit, 20 % gyroid, toed väljas |
 | [step/mg400-tool-v9.step](step/mg400-tool-v9.step) | Koost: hoidik, klapp, õpetaja klamber, poldid, mutrid, M4×12, voolikud, kronstein, `Head_v5`, UV-osad, napp, kaamera |
 | [geometry-v9.json](geometry-v9.json) | Lõiked, seinapaksused, kanalid, poldid, tihvt, mass |
 | [src/build_v9.py](src/build_v9.py) | Kasutab v7 ja v8 koodi ning õpetaja `Solenoid setup v4` STEP-i |
