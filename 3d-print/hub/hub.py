@@ -4,8 +4,9 @@
     ../sim/.venv/Scripts/python.exe hub.py         # Windows, http://127.0.0.1:8020
     ../sim/.venv/bin/python hub.py                 # macOS/Linux
 
-Every start uses Simulation. The shipped application has no Real gateway
-adapter. Tests use an injected backend and an injected local approval check.
+Every start uses Simulation. Real exists only inside the Lab 3 Station
+(smart-solutions lab3/station_hub.py) after a local approval in its terminal.
+Tests use an injected backend and an injected local approval check.
 """
 import argparse
 import base64
@@ -357,8 +358,8 @@ def build(lab, port, real=None, workspace=None, confirm_real=None, *, station_ca
     import slot_picker as sp
 
     managed = station_camera is not None
-    if managed and (real is not None or confirm_real is not None):
-        raise ValueError("Station Hub only accepts Simulation")
+    if managed and (real is None) != (confirm_real is None):
+        raise ValueError("Station Real needs both the robot and the Station's local approval")
     layout = sp.load_layout()
     sp.check_holders(layout["holders"], layout["types"])
     robots = Robots(real, SimRobot(speed_ratio=min(10, layout["motion"]["max_speed_ratio"])),
@@ -387,6 +388,8 @@ def build(lab, port, real=None, workspace=None, confirm_real=None, *, station_ca
             with robots.lock:
                 robots.arm(False)
                 seq.stop()
+                if robots.mode == "real":       # any end of the grant: link closed, next Real needs a new local approval
+                    robots.select_mode("sim")
                 robots.sim.call("/disable", {})
                 robots.sim.call("/pump", {"mode": "off"})
 

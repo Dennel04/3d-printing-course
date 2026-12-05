@@ -16,8 +16,12 @@ WORKSPACE = {
     "x": [-450.0, 450.0],
     "y": [-450.0, 450.0],
     "z": [-200.0, 230.0],   # reach by Z comes from the joint-limit guard (kinematics.py)
-    "r": [-160.0, 160.0],
+    "r": [-520.0, 520.0],   # R = J1 + J4; the real per-pose limit is J4_RANGE (see clamp_pose)
 }
+# J4 (tool rotation) range, MG400 hardware guide V1.4+ / Dobot spec: -360..360 deg.
+# R in the pose is J1 + J4, so the allowed R depends on where the arm points.
+# (The old fixed R range of +-160 was J1's range and silently turned the tool.)
+J4_RANGE = (-360.0, 360.0)
 RADIUS_MIN = 150.0   # mm — inside this the arm can't reach (too folded)
 RADIUS_MAX = 440.0   # mm — max horizontal reach
 
@@ -34,13 +38,12 @@ def _clamp(v, lo, hi):
 
 def clamp_pose(x, y, z, r, z_floor=None):
     """Clamp a target pose into the (approximate) reachable workspace: Z to its
-    range and the floor, R to its range, and X/Y to the reachable annulus, then
-    to the X/Y box."""
+    range and the floor, X/Y to the reachable annulus and the X/Y box, then R so
+    that J4 = R - J1 stays inside J4_RANGE."""
     z_lo, z_hi = WORKSPACE["z"]
     if z_floor is not None:
         z_lo = min(max(z_lo, z_floor), z_hi)
     z = _clamp(z, z_lo, z_hi)
-    r = _clamp(r, *WORKSPACE["r"])
     radius = math.hypot(x, y)
     if radius == 0.0:
         x, y = RADIUS_MIN, 0.0  # base axis is unreachable; nudge outward
@@ -52,4 +55,6 @@ def clamp_pose(x, y, z, r, z_floor=None):
         x, y = x * s, y * s
     x = _clamp(x, *WORKSPACE["x"])
     y = _clamp(y, *WORKSPACE["y"])
+    j1 = math.degrees(math.atan2(y, x))
+    r = _clamp(r, j1 + J4_RANGE[0], j1 + J4_RANGE[1])
     return x, y, z, r
