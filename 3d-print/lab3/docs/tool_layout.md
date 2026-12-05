@@ -125,6 +125,8 @@ atmosfääriga. Pump kas puhub või imeb: doseerimine → klaasi tõstmine →
 kõvendamine → väljund. Kinnita tegelikud pordid märgistuse ja füüsilise
 katsega. Nõelventiil napi harus on tingimuslik Andmehõive valik.
 
+- 05.12.26 otsus (Raimo): napp ühendatakse klapi R-avasse, mitte Y-liitmikuga pumba voolikusse. Pordid on klapi korpuselt loetud: A pump, P süstal, R iminapp. Vooluta on A ↔ R, pump ja napp; voolu all on P ↔ A, pump ja süstal. Tilga lõpus jääb klapp voolu alla ja pump imeb süstla rõhu ära. Süstla harul ei ole atmosfääri väljalaset: voolukatkestusel doseerimise ajal jääb süstal rõhu alla. Hoidik: [v9 `Valve_holder_v1`](../tool/v9/README.md).
+
 Y2 tegelik asukoht (A või B) ja põhjendus: TODO — Andmehõive otsus.
 Valitud asukoha füüsiline kontroll: TODO — waiting for physical test.
 Süstlaharu lubatud pikkus ning tilga alguse/lõpu viivitus Andmehõivest:

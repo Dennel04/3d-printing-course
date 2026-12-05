@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-05",
+  "ports": {
+    "A": "pump line",
+    "P": "syringe",
+    "R": "suction cup"
+  },
+  "holder_valid_single_solid": true,
+  "overlaps_mm3": {
+    "Valve_holder_v1 x Bracket_v3": 0,
+    "Valve_holder_v1 x Head_v5": 0,
+    "Valve_holder_v1 x UV_lamp_holder_v3": 0.0,
+    "Valve_holder_v1 x UV_lamp_keeper": 0.0,
+    "Valve_holder_v1 x LED_envelope": 0.0,
+    "Valve_holder_v1 x Heat_sink_envelope": 0.0,
+    "Valve_holder_v1 x Flange_reference": 0.0,
+    "Valve_holder_v1 x Cup_metal_envelope": 0.0,
+    "Valve_holder_v1 x Cup_rubber_envelope": 0.0,
+    "Valve_holder_v1 x Tip_envelope": 0.0,
+    "Valve_holder_v1 x XIAO_camera": 0.0,
+    "Valve_holder_v1 x Valve": 0,
+    "Valve_holder_v1 x Valve_clamp_teacher": 0,
+    "Valve_holder_v1 x Washer_top_teacher": 0.0,
+    "Valve_holder_v1 x Valve_bolts_M4x40": 0,
+    "Column_screw_0 outside peg pilot+column holes": null,
+    "Column_screw_1 outside peg pilot+column holes": null
+  },
+  "column_screws_vs_bracket_mm3": 0,
+  "camera_fov_overlap_mm3": 0.0,
+  "uv_direct_ray_overlap_mm3": 0.0,
+  "min_wall_between_cuts_mm": {
+    "bolt_0 - bolt_1": 16.69,
+    "bolt_0 - bolt_2": 16.69,
+    "bolt_0 - channel_R": 14.8,
+    "bolt_0 - socket_R": 13.75,
+    "bolt_0 - channel_P": 7.85,
+    "bolt_0 - socket_P": 4.78,
+    "bolt_0 - channel_A": 7.0,
+    "bolt_0 - socket_A": 4.78,
+    "bolt_1 - bolt_2": 16.69,
+    "bolt_1 - channel_R": 7.85,
+    "bolt_1 - socket_R": 4.78,
+    "bolt_1 - channel_P": 11.76,
+    "bolt_1 - socket_P": 13.75,
+    "bolt_1 - channel_A": 7.65,
+    "bolt_1 - socket_A": 4.78,
+    "bolt_2 - channel_R": 7.85,
+    "bolt_2 - socket_R": 4.78,
+    "bolt_2 - channel_P": 7.85,
+    "bolt_2 - socket_P": 4.78,
+    "bolt_2 - channel_A": 13.86,
+    "bolt_2 - socket_A": 13.75,
+    "channel_R - channel_P": 2.2,
+    "channel_R - socket_P": 8.02,
+    "channel_R - channel_A": 5.77,
+    "channel_R - socket_A": 8.02,
+    "socket_R - channel_P": 7.37,
+    "socket_R - socket_P": 4.06,
+    "socket_R - channel_A": 8.03,
+    "socket_R - socket_A": 4.06,
+    "channel_P - channel_A": 1.79,
+    "channel_P - socket_A": 7.2,
+    "socket_P - channel_A": 6.95,
+    "socket_P - socket_A": 4.06
+  },
+  "channel_fraction_inside_part": {
+    "R": 0.964,
+    "P": 0.967,
+    "A": 0.966
+  },
+  "nut_pocket_floor_z": 67.7,
+  "nut_top_z": 71.0,
+  "bolt_tip_z": 72.85,
+  "plate_top_z": 75.35,
+  "peg": {
+    "d": 4.0,
+    "len": 9.5,
+    "pilot_d": 3.2,
+    "screw_in_peg_and_wall_mm": 11.3,
+    "screw_tip_into_wall_mm": 1.8
+  },
+  "channel_angle_from_vertical_deg": {
+    "R": 17.7,
+    "P": 32.1,
+    "A": 29.8
+  },
+  "letters_engraved": true,
+  "solid_pla_g": 29.2,
+  "replaces": {
+    "Valve_adapter_v7_g": 13.3,
+    "Valve_mount_teacher_g": 12.1
+  }
+}
