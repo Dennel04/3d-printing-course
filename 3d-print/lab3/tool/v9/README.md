@@ -25,6 +25,7 @@ iminapp ←(4 mm)─ R
 - **Klapp** on täpselt v7 kohal: ripub tagurpidi plaadi all, mähis küünarvarrest eemal. v7 liikumiskontrolli asend jääb samaks.
 - **Klapi kinnitus:** õpetaja seib (klamber), 3 × M4×40 pan head ja 3 × M4 mutrit, kõik õpetaja koostust. Pikemaid polte pole vaja. Mutrid lähevad plaadi pealt kuuskantpesadesse. Alumist suurt seibi enam ei kasutata, sest selle koht on nüüd täis.
 - **Sammas:** ainult 2 × M4×12. Hoidiku seinal on kaks Ø4,0 × 9,5 mm tihvti, mis lähevad kronsteini samba olemasolevatesse Ø4,4 aukudesse väljastpoolt. M4×12 läheb samba sisemise süvendi poolt tihvti Ø3,2 juhtauku: 11,3 mm tihvti ja seina sisse. Kruvi lõikab keerme ja laiendab tihvti augus. Mutreid pole.
+  - 05.12.26 parandus: sambal on **2 × M3×12**, juhtauk tihvtis Ø2,5. M4 keere (Ø4,0) oleks lõiganud Ø4,0 tihvti seina läbi. M3 jätab keerme ümber ~0,5 mm seina; kruvipea tõmbab hoidiku vastu sammast, tihvt ainult tsentreerib.
 - **Kanalid:** klapi pinnal on kolm ava 3,8 mm vahedega: R ja P Ø1,6, A Ø2,0. Iga ava läheb 2 mm otse ja siis 18–32° nurga all oma pesani. Kanalid ei välju osast mujalt; vahesein klapi pinnal on 1,8–2,2 mm.
 - **Voolikupesad:** kolm 4 mm vooliku pesa plaadi peal, iga Ø4,15 × 10 mm. Pesas on vooliku stopper, kaks hermeetikurõngast ja Ø5,6 × 2 mm sissepääsusüvend Loctite'i või silikooni jaoks. Pesad on klapi poltide vahelistes vabades sektorites: R 270°, P 150°, A 30°, 6,5 mm keskmest. Pesade vahe on 11,3 mm ja kaugus mutripesast ~12,6 mm. Tähed R, P, A on graveeritud plaadi pinnale.
 - **Klapi pind** on tasane ja tihendatakse hermeetikuga. Õhuke kiht, et hermeetik ei sulgeks 0,9 mm avasid ega ühendaks naaberavasid.
@@ -46,6 +47,7 @@ iminapp ←(4 mm)─ R
 - Kas klapp peab tagurpidi ühendatult, A rõhu/vaakumiga: TODO — waiting for physical test.
 - Lekkekatse kõigil kolmel pesal ja klapi pinnal (seebivesi): TODO — waiting for physical test.
 - Tihvtide sobivus samba aukudesse ja M4×12 pidamine: TODO — waiting for physical test.
+  - 05.12.26 parandus: kruvid on M3×12 (vt ülal).
 - Tilga lõpp imemisega: kas tilk katkeb puhtalt ja kas otsik imeb õhku: TODO — waiting for physical test.
 - Hoidiku kaal: TODO — waiting for physical measurement.
 

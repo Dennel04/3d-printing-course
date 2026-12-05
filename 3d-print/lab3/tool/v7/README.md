@@ -9,6 +9,7 @@
 - **Kronstein `Bracket_v3`:** flantsiplaat, süstla alumine juhik ja sammas, mille külge kinnituvad pea ja klapp. Prinditakse lapiti. UV-haru keskel on Ø32 mm ava, mis vähendab massi.
 - **Klapp:** kasutatakse õpetaja koostu `Solenoidklapi kinnitus.f3z`, mis ripub `Valve_adapter` plaadi all tagurpidi. Poldid on tõmbes ja prinditud osad surves. Teistes mõõtudes on poldid M4×40 asemel **M4×45**. Mutripesad on ISO 4032 M4 mutrile (7 mm võtmeava). Klapi mähis on suunatud väljapoole, sest teistpidi tabaks see roboti küünarvart. Adapter kinnitub sambale 2 × M4×16 poldiga. Õpetaja kinnitus ja klamber prinditakse tema failist, neid siin pole.
   - 05.12.26 parandus: klapi kõik kolm ava on nüüd kasutusel (A pump, P süstal, R iminapp). Õpetaja kinnitus ja `Valve_adapter` asendati ühe osaga `Valve_holder_v1`, mis kasutab õpetaja M4×40 polte ja sambal 2 × M4×12; vt [v9](../v9/README.md).
+    - 05.12.26 parandus: sambal on 2 × M3×12, mitte M4×12.
 - **UV-lambi hoidik `UV_lamp_holder_v3` ja kinnitusraam `UV_lamp_keeper`:** must PLA.
   - LED New Energy LST1-01G01-UV04-00 on 405 nm, plaat Ø19,9 mm.
   - Plaat on liimitud Würth 40905112092424 jahutile (24 × 24 × 9 mm). Kõrgus koos plaadiga on 12,4 mm.

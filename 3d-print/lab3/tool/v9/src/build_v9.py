@@ -14,9 +14,9 @@ Plumbing (Raimo 05.12, ports read off the valve body: R near the coil, P middle,
 
 Hardware: the teacher's clamp plate (seib), 3 x M4x40 pan head, 3 x M4 nuts, top washer
 (the lower washer is no longer used: that space is now solid). Nuts drop into hex pockets
-from the plate top. Column: 2 x M4x12 only. The holder has two pegs that go into the
-bracket column's existing d4.4 holes from outside. The M4x12 goes in from the column's
-inner counterbore and cuts its thread into the peg, which expands it in the hole.
+from the plate top. Column: 2 x M3x12 (05.12: M3 instead of M4, whose 4.0 thread would cut through the 4.0 peg). The holder has two pegs that go into the
+bracket column's existing d4.4 holes from outside. The M3x12 goes in from the column's
+inner counterbore and cuts its thread into the peg; the head pulls the holder tight against the column.
 
 Hoses: 4/2.5 mm on all three ports, push-in sockets d4.15 x 10 with a tube stop, two keying
 rings and an entry counterbore for Loctite / silicone. The valve face seals to the holder with
@@ -51,7 +51,7 @@ SOCKETS = {"R": (-0.0, 4.1), "P": (-5.63, 13.85), "A": (5.63, 13.85)}   # teache
 TUBE_D, TUBE_DEPTH, GLUE_D, GLUE_DEPTH = 4.15, 10.0, 5.6, 2.0
 NUT_AF, NUT_M = 7.0, 3.2
 PEG_D, PEG_LEN = 4.0, 9.5                  # column hole d4.4; 10.2 from outer face to counterbore floor
-PILOT_D = 3.2
+PILOT_D = 2.5                              # M3 self-tapping in PLA; 0.5 mm wall left around the thread
 SCREW_L = 12.0
 
 
@@ -194,11 +194,11 @@ def hardware(bolts, top_washer, clamp, valve):
     screws = []
     s_floor = -v7.COL_W_PERP / 2 + v7.CB_DEPTH
     for zz in v7.WALL_BOLT_Z:
-        screws.append(v7.along_perp(3.5, s_floor - 2.8, s_floor, zz).fuse(v7.along_perp(2.0, s_floor, s_floor + SCREW_L, zz)))
+        screws.append(v7.along_perp(2.75, s_floor - 3.0, s_floor, zz).fuse(v7.along_perp(1.5, s_floor, s_floor + SCREW_L, zz)))
     T = v7.to_tool
     return {"Valve": T(cq.Compound.makeCompound(valve)), "Valve_clamp_teacher": T(clamp),
             "Washer_top_teacher": T(top_washer), "Valve_bolts_M4x40": T(cq.Compound.makeCompound(bolts)),
-            "Valve_nuts_M4": cq.Compound.makeCompound(nuts), "Column_screws_M4x12": cq.Compound.makeCompound(screws)}
+            "Valve_nuts_M4": cq.Compound.makeCompound(nuts), "Column_screws_M3x12": cq.Compound.makeCompound(screws)}
 
 
 def hoses():
@@ -249,7 +249,7 @@ def main():
                 overlaps[f"{hn} x {n}"] = round(v, 2)
     for i in range(2):
         overlaps[f"Column_screw_{i} outside peg pilot+column holes"] = None
-    screws_vs = round(ov(hw["Column_screws_M4x12"], bracket), 3)
+    screws_vs = round(ov(hw["Column_screws_M3x12"], bracket), 3)
     # Wall thickness between internal cuts (sockets with rings, channels, bolt+nut pockets).
     names = [n for n in cuts if not n.startswith("pilot")]
     gaps = {}

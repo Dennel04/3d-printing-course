@@ -75,7 +75,7 @@
   "peg": {
     "d": 4.0,
     "len": 9.5,
-    "pilot_d": 3.2,
+    "pilot_d": 2.5,
     "screw_in_peg_and_wall_mm": 11.3,
     "screw_tip_into_wall_mm": 1.8
   },
@@ -85,7 +85,7 @@
     "A": 29.8
   },
   "letters_engraved": true,
-  "solid_pla_g": 29.2,
+  "solid_pla_g": 29.3,
   "replaces": {
     "Valve_adapter_v7_g": 13.3,
     "Valve_mount_teacher_g": 12.1
