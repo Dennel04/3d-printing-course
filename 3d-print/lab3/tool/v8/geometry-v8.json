@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-05",
+  "screw": "M4x12, self-tapping into Bracket_v3 column-top holes d4.0 x 6 (no inserts)",
+  "clamp_mm": 6.5,
+  "engagement_mm": 5.5,
+  "screw_tip_above_hole_bottom_mm": 0.5,
+  "counterbore_depth_from_ear_top_mm": 14.5,
+  "counterbore_wall_to_ear_side_mm": 1.4,
+  "between_counterbores_mm": 2.8,
+  "head_v5_overlaps_mm3": {
+    "Bracket_v3": 0,
+    "UV_lamp_holder_v3": 0.0,
+    "UV_lamp_keeper": 0.0,
+    "Valve_adapter": 0,
+    "LED_envelope": 0.0,
+    "Heat_sink_envelope": 0.0,
+    "Valve_bolt_head_0": 0.0,
+    "Valve_bolt_head_1": 0.0,
+    "Valve_bolt_head_2": 0.0,
+    "Hose_supply_stub": 0.0,
+    "Cup_metal_envelope": 0.0,
+    "Cup_rubber_envelope": 0.0,
+    "Tip_envelope": 0.0,
+    "XIAO_camera": 0.0
+  },
+  "screws_vs_bracket_outside_holes_mm3": 0,
+  "screws_vs_head_mm3": 0,
+  "hose_valve_to_head_vs_head_mm3": 0,
+  "camera_fov_overlap_mm3": 0.0,
+  "uv_direct_ray_overlap_mm3": 0.0,
+  "syringe_open_seated_vs_head_mm3": 0,
+  "syringe_locked_seated_vs_head_mm3": 0,
+  "syringe_locked_pull_down_1mm_catches_mm3": 119.47,
+  "syringe_open_pull_down_1mm_free_mm3": 0,
+  "solid_pla_g": {
+    "Head_v4": 28.6,
+    "Head_v5": 30.1
+  },
+  "not_checked": "teacher valve mount/clamp/valve bodies (Solenoid setup v4 STEP not on this PC); bolt heads approximated as d8 x 6 cylinders"
+}
