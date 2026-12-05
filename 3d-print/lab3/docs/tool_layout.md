@@ -69,6 +69,41 @@ kaamerahoidik ning kaasaliikuvad voolikud ja kaablid on veel kaaluda.
 Nende järel saab hinnata kogu tööriista vastavust 500 g nõudele.
 [Kandidaadi massiarvutus](../tool/geometry-v1.json).
 
+### v7/v8 arvutuslik mass (05.12.2026)
+
+See on arvutus, mitte kaalumine; ülemise tabeli TODO-read jäävad kaalu
+jaoks. Koostis: [v7](../tool/v7/README.md) kronstein, klapiadapter ja UV-hoidik,
+[v8](../tool/v8/README.md) süstlapea `Head_v5`. Prinditud osade mass on
+PrusaSlicer'i filamendikulu v7 profiiliga
+(`coreone_hf04_pla_3per.ini`, 0,20 mm, 3 perimeetrit, 15 % täidis), iga osa
+eraldi lõigatud. Raimo 04.12 oranži plaadi G-kood näitas 53,91 g (kronstein,
+`Head_v4` ja adapter koos); osade summa on 50,35 g.
+
+| Osa | Mass (g) | Allikas |
+|---|---:|---|
+| `Bracket_v3` | 27,4 | lõigatud |
+| `Head_v5` | 15,5 | lõigatud (`Head_v4` oli 14,5) |
+| `Valve_adapter` | 8,5 | lõigatud |
+| `UV_lamp_holder_v3` + `UV_lamp_keeper` | 14,4 | lõigatud (11,9 + 2,5) |
+| Klapi koost: klapp, õpetaja kinnitus ja klamber, seibid, mutrid, lühikesed voolikud | 70,3 | 15.11 kaalutud 68,84 + ~1,5 M4×45 poltide lisapikkuse eest |
+| Adapteri poldid 2 × M4×16 ja mutrid | 8,0 | CAD terase mass |
+| Pea kruvid 2 × M4×12 | 4,8 | CAD terase mass |
+| UV-hoidiku M3 kruvid ja flantsikruvid | 7,0 | hinnang |
+| Iminapp koos metallhoidiku ja liitmikuga | 42,03 | kaalutud 15.11 |
+| Klaas | 1,70 | kaalutud 15.11 |
+| XIAO kaamera | 4,05 | kaalutud 15.11, hoidik ja kaabel puuduvad |
+| Täis süstal | ~21 | korpus kaalutud 6,33; kolb, otsik ja ~11 g vaiku (10 ml) hinnang |
+| LED ja Würthi jahuti | ~6,5 | hinnang |
+| Tööriistaga liikuvad voolikud ja juhtmed | ~20 | hinnang |
+| **Kokku, suurim koormus** | **≈ 251** | ~200 g mõõdetud või lõigatud, ~50 g hinnang |
+| **Varu** | **≈ 249** | `500 − 251` |
+
+Kui kõik prinditud osad oleksid täismaterjalist (CAD 115,7 g lõigatud 65,8 g
+asemel), oleks kokku ~300 g. Seega jääb tööriist 500 g piirist selgelt alla.
+Hinnangud asenduvad kaalumisega: täis süstal koos kolvi ja otsikuga, LED koos
+jahutiga, siis kogu tööriist tühja ja täis süstla ning klaasiga (ülemise tabeli
+viimased read).
+
 ## Pneumaatika teekond
 
 Tööversioon, mitte lõplik paigutus:
