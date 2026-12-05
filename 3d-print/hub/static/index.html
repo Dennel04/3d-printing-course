@@ -39,7 +39,7 @@
   <section class="stage" aria-label="3D view">
     <div id="view"></div>
     <div class="toast" id="toast" role="status"><span id="toastText"></span><button class="toast-x" id="toastX" aria-label="Dismiss">×</button></div>
-    <div class="webcam" id="webcamPane" hidden><video id="webcamVideo" autoplay muted playsinline></video><p id="webcamEmpty"></p></div>
+    <div class="webcam" id="webcamPane" hidden><video id="webcamVideo" autoplay muted playsinline></video><img id="stationWebcam" alt="Station table camera" hidden style="width:100%;height:100%;object-fit:contain"><p id="webcamEmpty"></p></div>
     <div class="stage-top">
       <div class="seg small" role="radiogroup" aria-label="3D view">
         <button id="viewLive" data-view="live">Live arm</button>
@@ -166,6 +166,7 @@
         <p class="lead">XIAO tool camera (COM port from layout.json). The port stays open while the stream runs.</p>
         <button id="camToggle">Start stream</button>
       </div>
+      <iframe id="stationCameras" title="Station cameras" hidden style="width:100%;height:38rem;border:0"></iframe>
       <div class="cam"><img id="camImg" alt="Tool camera stream" hidden><p id="camEmpty">Stream is off.</p></div>
       <p class="hint" id="camState"></p>
       <div class="row between">

@@ -101,11 +101,12 @@ MOTION_PATHS = {"/api/goto", "/api/transfer", "/api/cycle/above", "/api/cycle/ru
 class Robots:
     """The robot the slot picker talks to: Simulation (in-process) or Real (the arm over TCP/IP), and the motion lock."""
 
-    def __init__(self, real, sim, confirm_real=None):
+    def __init__(self, real, sim, confirm_real=None, *, managed=False):
         self.real, self.sim = real, sim
         self.confirm_real = confirm_real
         self._mode = "sim"
         self.armed = False
+        self.managed = managed
         self.lock = threading.RLock()
 
     @property
@@ -153,6 +154,8 @@ class Robots:
 
     def call(self, path, body=None):
         with self.lock:
+            if self.managed and not self.armed and path in {"/move", "/jog", "/jog_hold", "/pump"}:
+                return {"ok": False, "error": "Simulation grant ended"}
             return self.current.call(path, body)
 
 
@@ -349,14 +352,20 @@ def scene_stale(lab):
 WEBCAM_MAX_BYTES = 20_000_000  # Preserve the original JPEG limit; JSON has a separate bound.
 
 
-def build(lab, port, real=None, workspace=None, confirm_real=None):
+def build(lab, port, real=None, workspace=None, confirm_real=None, *, station_camera=None):
     sys.path.insert(0, str(lab / "slot-picker"))
     import slot_picker as sp
 
+    managed = station_camera is not None
+    if managed and (real is not None or confirm_real is not None):
+        raise ValueError("Station Hub only accepts Simulation")
     layout = sp.load_layout()
     sp.check_holders(layout["holders"], layout["types"])
-    robots = Robots(real, SimRobot(speed_ratio=min(10, layout["motion"]["max_speed_ratio"])), confirm_real)
-    seq = sp.Sequencer(robots, layout, sp.ToolCamera(layout["camera_port"]), sp.PressureMonitor(layout.get("pressure_port")))
+    robots = Robots(real, SimRobot(speed_ratio=min(10, layout["motion"]["max_speed_ratio"])),
+                    confirm_real, managed=managed)
+    camera = station_camera if managed else sp.ToolCamera(layout["camera_port"])
+    pressure = sp.PressureMonitor(None if managed else layout.get("pressure_port"))
+    seq = sp.Sequencer(robots, layout, camera, pressure)
     live = LivePose()
     zone = workspace or Workspace(HERE / "workspace.json", None)
     tests = Tests(lab, on_export=lambda: live.reset_glasses() if live.twin else None)
@@ -373,6 +382,14 @@ def build(lab, port, real=None, workspace=None, confirm_real=None):
         return s
 
     class Hub(Picker):
+        @staticmethod
+        def stop_simulation():
+            with robots.lock:
+                robots.arm(False)
+                seq.stop()
+                robots.sim.call("/disable", {})
+                robots.sim.call("/pump", {"mode": "off"})
+
         def _file(self, path, ctype):
             body = path.read_bytes()
             self.send_response(200)
@@ -452,6 +469,8 @@ def build(lab, port, real=None, workspace=None, confirm_real=None):
                 robots.select_mode(mode, data.get("local_approval"))
                 return {"mode": mode}
             if path == "/hub/arm":
+                if managed and data.get("armed") is True and seq.state["busy"]:
+                    raise ValueError("Previous simulation is still stopping")
                 robots.arm(data.get("armed"))
                 return robots.arm_state()
             if path == "/hub/jog":

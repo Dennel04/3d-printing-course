@@ -109,6 +109,7 @@ function renderState(s) {
   ui.armed = !!m.armed;
   const arm = $("#btnArm");
   arm.setAttribute("aria-pressed", String(ui.armed));
+  arm.disabled = s.station ? !s.station.can_arm : false;
   $("#armText").textContent = ui.armed ? "Motion on" : "Motion off";
   // the server is up but has lost the robot (cable, power, e-stop): its old fault flags are stale, offer Connect
   const offline = r.reachable && r.connected === false;
@@ -152,8 +153,16 @@ $("#zoneDone").onclick = async () => {
 };
 api("/hub/workspace").then(renderZone).catch(() => {});
 
+let nextHeartbeat = 0;
 async function poll() {
-  try { renderState(await api("/hub/state")); }
+  try {
+    const state = await api("/hub/state");
+    renderState(state);
+    if (state.station?.owns && !document.hidden && performance.now() >= nextHeartbeat) {
+      nextHeartbeat = performance.now() + 2000;
+      await api("/hub/heartbeat", {});
+    }
+  }
   catch (e) { $("#robotPill").textContent = "hub unreachable"; $("#robotPill").className = "pill bad"; }
   setTimeout(poll, 200);
 }
@@ -352,8 +361,8 @@ $("#simRun").onclick = async () => {
   const st = $("#simRunState");
   if (ui.mode !== "sim") { st.textContent = "Switch to Simulation first: this would move the real arm."; return; }
   try {
-    await api("/hub/glasses/reset", {});
     await api("/hub/arm", { armed: true });          // simulation only (checked above)
+    await api("/hub/glasses/reset", {});
     await api("/api/speed", { ratio: Math.min(30, ui.state?.limits?.max_speed_ratio || 30) });
     await api("/api/cycle/run", { glasses: [1, 2, 3, 4], round: 0 });
     $("#viewLive").click(); setCam("iso");
@@ -363,6 +372,14 @@ $("#simRun").onclick = async () => {
 
 /* ---------------- camera ---------------- */
 $("#camToggle").onclick = () => {
+  if (ui.state?.station) {
+    const frame = $("#stationCameras");
+    frame.hidden = !frame.hidden;
+    frame.src = frame.hidden ? "about:blank" : "/cameras/";
+    $("#camEmpty").hidden = !frame.hidden;
+    $("#camToggle").textContent = frame.hidden ? "Start stream" : "Stop stream";
+    return;
+  }
   const img = $("#camImg"), on = img.hidden;
   img.hidden = !on; $("#camEmpty").hidden = on;
   img.src = on ? "/stream.mjpg?t=" + Date.now() : "";
@@ -662,6 +679,15 @@ const webcam = { stream: null };
 const WEBCAM_HINT = /verbatim|49580|uhd/i;      // the AWC-03 on the post; any other camera can be picked
 async function webcamStart(id) {
   webcamStop();
+  if (ui.state?.station) {
+    const img = $("#stationWebcam");
+    $("#webcamVideo").hidden = true;
+    $("#webcamDev").hidden = true;
+    img.src = "/stream/table.mjpg";
+    img.hidden = false;
+    $("#webcamEmpty").textContent = "";
+    return;
+  }
   $("#webcamEmpty").textContent = "Opening the webcam…";
   try {
     if (!id) {
@@ -683,12 +709,21 @@ async function webcamStart(id) {
   }
 }
 function webcamStop() {
+  $("#stationWebcam").hidden = true;
+  $("#stationWebcam").removeAttribute("src");
   webcam.stream?.getTracks().forEach(t => t.stop());
   webcam.stream = null; $("#webcamVideo").srcObject = null; $("#webcamState").textContent = "";
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 $("#webcamDev").onchange = e => webcamStart(e.target.value);
 $("#webcamSnap").onclick = async () => {
+  if (ui.state?.station) {
+    const link = document.createElement("a");
+    link.href = "/snapshot/table.jpg";
+    link.download = "station-table.jpg";
+    link.click();
+    return;
+  }
   const v = $("#webcamVideo");
   if (!webcam.stream || !v.videoWidth) return toast("The webcam is not showing a picture yet.", "bad");
   const c = document.createElement("canvas"); c.width = v.videoWidth; c.height = v.videoHeight;

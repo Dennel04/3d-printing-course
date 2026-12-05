@@ -679,8 +679,9 @@ def make_handler(layout, seq, port):
                     if not glasses or not set(glasses) <= {1, 2, 3, 4}:
                         raise ValueError("glasses: some of 1-4")
                     rnd = int(data.get("round", 0))
-                    if not 1 <= rnd <= 99:
-                        raise ValueError("round must be 1-99")
+                    simulated_test = rnd == 0 and seq.robot.call("/status").get("simulation") is True
+                    if not simulated_test and not 1 <= rnd <= 99:
+                        raise ValueError("round must be 1-99 (0 is a simulation test)")
                     seq.run_cycle(glasses, rnd, table["by_name"])
                 elif self.path == "/api/probe":
                     idle()
