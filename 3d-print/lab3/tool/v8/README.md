@@ -34,6 +34,11 @@ Kontrollimata: õpetaja klapikinnitus, klamber ja klapi korpus, sest `Solenoid s
 - Kas kruvipea mahub Ø8,2 süvendisse ja kas võti ulatub 14,5 mm sügavusele: TODO — waiting for physical test.
 - Pea kaal: TODO — waiting for physical measurement.
 
+## Printimine
+
+- 05.12.26: Raimo avas pea PrusaSlicer'is v7 profiiliga ja alustas printimist. Prindiasend on lagi all, vooliku pistik laual; kruvisüvendid avanevad laua poole. Toed on väljas. Käsurealt sama profiiliga lõigatud kontrollprint andis 15,5 g ja umbes 35 min. Raimo enda G-koodi repos ei ole.
+- Prindi tulemus: TODO — waiting for physical test.
+
 ## Failid
 
 | Fail | Sisu |
@@ -42,6 +47,7 @@ Kontrollimata: õpetaja klapikinnitus, klamber ja klapi korpus, sest `Solenoid s
 | [stl/Head_v5.stl](stl/Head_v5.stl) | Pea prindiasendis (pööratud 180°, nagu `v7/stl/Head_v4.stl`) |
 | [geometry-v8.json](geometry-v8.json) | Kruvi mõõdud, lõiked, tääk, massid |
 | [src/build_v8.py](src/build_v8.py) | Kasutab v7 `build_v7.py` koodi ja muudab ainult pead |
+| [src/Body1.stl](src/Body1.stl) | Raimo eksport Fusionist 05.12. Mõõdud ja ruumala on samad mis `Head_v5`-l (44,7 × 56,1 × 29 mm, 24 270 mm³), võrk on jämedam. |
 
 Taasloomine (CadQuery 2.8, trimesh, shapely, networkx, scipy, rtree):
 
