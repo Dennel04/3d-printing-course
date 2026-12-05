@@ -122,10 +122,11 @@ class Robots:
         with self.lock:
             if mode == "real" and (not self.real_available or not self.confirm_real(proof)):
                 raise ValueError("Real requires a new local approval from the shared MG400 gateway")
-            if self._mode == "real" and mode == "sim":
-                self.real.call("/disconnect")
+            leaving_real = self._mode == "real" and mode == "sim"
             self.armed = False
-            self._mode = mode
+            self._mode = mode          # switch first: a failing disconnect must not leave Real selected
+            if leaving_real:
+                self.real.call("/disconnect")
             if mode == "real":
                 self.ensure_connected()
 
@@ -387,9 +388,11 @@ def build(lab, port, real=None, workspace=None, confirm_real=None, *, station_ca
         def stop_simulation():
             with robots.lock:
                 robots.arm(False)
-                seq.stop()
-                if robots.mode == "real":       # any end of the grant: link closed, next Real needs a new local approval
-                    robots.select_mode("sim")
+                try:
+                    seq.stop()
+                finally:
+                    if robots.mode == "real":   # any end of the grant: link closed, next Real needs a new local approval
+                        robots.select_mode("sim")
                 robots.sim.call("/disable", {})
                 robots.sim.call("/pump", {"mode": "off"})
 
