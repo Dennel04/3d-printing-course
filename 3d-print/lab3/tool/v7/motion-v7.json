@@ -1,0 +1,903 @@
+{
+  "sampling_step_mm": 2.0,
+  "j4_limit_with_margin_deg": 177.9087476710785,
+  "pickup_and_release_gap_mm": 0.35,
+  "auxiliary_cells": {
+    "purge cup holder": "F+2",
+    "nozzle park": "F+3"
+  },
+  "scenarios": [
+    {
+      "battery_mm": 18.0,
+      "yaw_deg": 33.0,
+      "travel_z": -70.0,
+      "stations": [
+        {
+          "name": "dispense dry +20 mm",
+          "pose": [
+            285.13417980611234,
+            -105.55564940668225,
+            -101.07103275550409,
+            33.0
+          ],
+          "z_surface_mm": 61.17999999999997,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "pick glass at gap",
+          "pose": [
+            270.68088112828906,
+            25.23697191141968,
+            -134.2710327555041,
+            33.0
+          ],
+          "z_surface_mm": 12.829999999999972,
+          "cell": "D-1",
+          "role": "input"
+        },
+        {
+          "name": "place on Atom at gap",
+          "pose": [
+            314.8350419309683,
+            -57.65096499022569,
+            -104.37103275550412,
+            33.0
+          ],
+          "z_surface_mm": 42.729999999999976,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "UV spot",
+          "pose": [
+            360.96192316796663,
+            -27.695818064399198,
+            -91.92103275550411,
+            33.0
+          ],
+          "z_surface_mm": 42.379999999999974,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "pick from Atom at gap",
+          "pose": [
+            314.8350419309683,
+            -57.65096499022569,
+            -104.37103275550412,
+            33.0
+          ],
+          "z_surface_mm": 42.729999999999976,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "output at gap",
+          "pose": [
+            273.93311195051695,
+            -100.72104885216231,
+            -135.7710327555041,
+            33.0
+          ],
+          "z_surface_mm": 11.329999999999972,
+          "cell": "D+3",
+          "role": "output"
+        }
+      ],
+      "moves": [
+        {
+          "label": "approach dispense dry +20 mm",
+          "samples": 17,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat dispense dry +20 mm",
+          "samples": 17,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to pick glass at gap",
+          "samples": 67,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach pick glass at gap",
+          "samples": 34,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat pick glass at gap",
+          "samples": 34,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to place on Atom at gap",
+          "samples": 48,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach place on Atom at gap",
+          "samples": 19,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat place on Atom at gap",
+          "samples": 19,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to UV spot",
+          "samples": 29,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach UV spot",
+          "samples": 12,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat UV spot",
+          "samples": 12,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to pick from Atom at gap",
+          "samples": 29,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach pick from Atom at gap",
+          "samples": 19,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat pick from Atom at gap",
+          "samples": 19,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to output at gap",
+          "samples": 31,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach output at gap",
+          "samples": 34,
+          "hits": {
+            "Tip_envelope / AtomS3": 8,
+            "Tip_envelope / holder:Workstation (orange)": 2,
+            "Tip_envelope / battery": 1
+          },
+          "first_pose": {
+            "Tip_envelope / AtomS3": [
+              273.933,
+              -100.721,
+              -121.82,
+              33.0
+            ],
+            "Tip_envelope / holder:Workstation (orange)": [
+              273.933,
+              -100.721,
+              -133.778,
+              33.0
+            ],
+            "Tip_envelope / battery": [
+              273.933,
+              -100.721,
+              -135.771,
+              33.0
+            ]
+          },
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat output at gap",
+          "samples": 34,
+          "hits": {
+            "Tip_envelope / AtomS3": 8,
+            "Tip_envelope / battery": 1,
+            "Tip_envelope / holder:Workstation (orange)": 2
+          },
+          "first_pose": {
+            "Tip_envelope / AtomS3": [
+              273.933,
+              -100.721,
+              -135.771,
+              33.0
+            ],
+            "Tip_envelope / battery": [
+              273.933,
+              -100.721,
+              -135.771,
+              33.0
+            ],
+            "Tip_envelope / holder:Workstation (orange)": [
+              273.933,
+              -100.721,
+              -135.771,
+              33.0
+            ]
+          },
+          "cure_obstacles": []
+        }
+      ]
+    },
+    {
+      "battery_mm": 21.97,
+      "yaw_deg": 33.0,
+      "travel_z": -70.0,
+      "stations": [
+        {
+          "name": "dispense dry +20 mm",
+          "pose": [
+            285.13417980611234,
+            -105.55564940668225,
+            -97.1010327555041,
+            33.0
+          ],
+          "z_surface_mm": 65.14999999999998,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "pick glass at gap",
+          "pose": [
+            270.68088112828906,
+            25.23697191141968,
+            -134.2710327555041,
+            33.0
+          ],
+          "z_surface_mm": 12.829999999999972,
+          "cell": "D-1",
+          "role": "input"
+        },
+        {
+          "name": "place on Atom at gap",
+          "pose": [
+            314.8350419309683,
+            -57.65096499022569,
+            -100.40103275550409,
+            33.0
+          ],
+          "z_surface_mm": 46.699999999999974,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "UV spot",
+          "pose": [
+            360.96192316796663,
+            -27.695818064399198,
+            -87.95103275550412,
+            33.0
+          ],
+          "z_surface_mm": 46.34999999999997,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "pick from Atom at gap",
+          "pose": [
+            314.8350419309683,
+            -57.65096499022569,
+            -100.40103275550409,
+            33.0
+          ],
+          "z_surface_mm": 46.699999999999974,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "output at gap",
+          "pose": [
+            273.93311195051695,
+            -100.72104885216231,
+            -135.7710327555041,
+            33.0
+          ],
+          "z_surface_mm": 11.329999999999972,
+          "cell": "D+3",
+          "role": "output"
+        }
+      ],
+      "moves": [
+        {
+          "label": "approach dispense dry +20 mm",
+          "samples": 15,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat dispense dry +20 mm",
+          "samples": 15,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to pick glass at gap",
+          "samples": 67,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach pick glass at gap",
+          "samples": 34,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat pick glass at gap",
+          "samples": 34,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to place on Atom at gap",
+          "samples": 48,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach place on Atom at gap",
+          "samples": 17,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat place on Atom at gap",
+          "samples": 17,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to UV spot",
+          "samples": 29,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach UV spot",
+          "samples": 11,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat UV spot",
+          "samples": 11,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to pick from Atom at gap",
+          "samples": 29,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach pick from Atom at gap",
+          "samples": 17,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat pick from Atom at gap",
+          "samples": 17,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to output at gap",
+          "samples": 31,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach output at gap",
+          "samples": 34,
+          "hits": {
+            "Tip_envelope / AtomS3": 10,
+            "Tip_envelope / battery": 3,
+            "Tip_envelope / holder:Workstation (orange)": 2
+          },
+          "first_pose": {
+            "Tip_envelope / AtomS3": [
+              273.933,
+              -100.721,
+              -117.833,
+              33.0
+            ],
+            "Tip_envelope / battery": [
+              273.933,
+              -100.721,
+              -131.785,
+              33.0
+            ],
+            "Tip_envelope / holder:Workstation (orange)": [
+              273.933,
+              -100.721,
+              -133.778,
+              33.0
+            ]
+          },
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat output at gap",
+          "samples": 34,
+          "hits": {
+            "Tip_envelope / AtomS3": 10,
+            "Tip_envelope / battery": 3,
+            "Tip_envelope / holder:Workstation (orange)": 2
+          },
+          "first_pose": {
+            "Tip_envelope / AtomS3": [
+              273.933,
+              -100.721,
+              -135.771,
+              33.0
+            ],
+            "Tip_envelope / battery": [
+              273.933,
+              -100.721,
+              -135.771,
+              33.0
+            ],
+            "Tip_envelope / holder:Workstation (orange)": [
+              273.933,
+              -100.721,
+              -135.771,
+              33.0
+            ]
+          },
+          "cure_obstacles": []
+        }
+      ]
+    },
+    {
+      "battery_mm": 18.0,
+      "yaw_deg": 50.0,
+      "travel_z": -70.0,
+      "stations": [
+        {
+          "name": "dispense dry +20 mm",
+          "pose": [
+            300.4379404718103,
+            -112.14613422177051,
+            -101.07103275550409,
+            50.0
+          ],
+          "z_surface_mm": 61.17999999999997,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "pick glass at gap",
+          "pose": [
+            269.59680418754647,
+            67.22297883261368,
+            -134.2710327555041,
+            50.0
+          ],
+          "z_surface_mm": 12.829999999999972,
+          "cell": "D-2",
+          "role": "input"
+        },
+        {
+          "name": "place on Atom at gap",
+          "pose": [
+            314.8350419309683,
+            -57.65096499022569,
+            -104.37103275550412,
+            50.0
+          ],
+          "z_surface_mm": 42.729999999999976,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "UV spot",
+          "pose": [
+            350.188360463728,
+            -15.518520618681897,
+            -91.92103275550411,
+            50.0
+          ],
+          "z_surface_mm": 42.379999999999974,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "pick from Atom at gap",
+          "pose": [
+            314.8350419309683,
+            -57.65096499022569,
+            -104.37103275550412,
+            50.0
+          ],
+          "z_surface_mm": 42.729999999999976,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "output at gap",
+          "pose": [
+            275.01718889125954,
+            -142.7070557733563,
+            -135.7710327555041,
+            50.0
+          ],
+          "z_surface_mm": 11.329999999999972,
+          "cell": "D+4",
+          "role": "output"
+        }
+      ],
+      "moves": [
+        {
+          "label": "approach dispense dry +20 mm",
+          "samples": 17,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat dispense dry +20 mm",
+          "samples": 17,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to pick glass at gap",
+          "samples": 93,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach pick glass at gap",
+          "samples": 34,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat pick glass at gap",
+          "samples": 34,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to place on Atom at gap",
+          "samples": 68,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach place on Atom at gap",
+          "samples": 19,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat place on Atom at gap",
+          "samples": 19,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to UV spot",
+          "samples": 29,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach UV spot",
+          "samples": 12,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat UV spot",
+          "samples": 12,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to pick from Atom at gap",
+          "samples": 29,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach pick from Atom at gap",
+          "samples": 19,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat pick from Atom at gap",
+          "samples": 19,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to output at gap",
+          "samples": 48,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach output at gap",
+          "samples": 34,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat output at gap",
+          "samples": 34,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        }
+      ]
+    },
+    {
+      "battery_mm": 21.97,
+      "yaw_deg": 50.0,
+      "travel_z": -70.0,
+      "stations": [
+        {
+          "name": "dispense dry +20 mm",
+          "pose": [
+            300.4379404718103,
+            -112.14613422177051,
+            -97.1010327555041,
+            50.0
+          ],
+          "z_surface_mm": 65.14999999999998,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "pick glass at gap",
+          "pose": [
+            269.59680418754647,
+            67.22297883261368,
+            -134.2710327555041,
+            50.0
+          ],
+          "z_surface_mm": 12.829999999999972,
+          "cell": "D-2",
+          "role": "input"
+        },
+        {
+          "name": "place on Atom at gap",
+          "pose": [
+            314.8350419309683,
+            -57.65096499022569,
+            -100.40103275550409,
+            50.0
+          ],
+          "z_surface_mm": 46.699999999999974,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "UV spot",
+          "pose": [
+            350.188360463728,
+            -15.518520618681897,
+            -87.95103275550412,
+            50.0
+          ],
+          "z_surface_mm": 46.34999999999997,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "pick from Atom at gap",
+          "pose": [
+            314.8350419309683,
+            -57.65096499022569,
+            -100.40103275550409,
+            50.0
+          ],
+          "z_surface_mm": 46.699999999999974,
+          "cell": "E+2",
+          "role": "workstation"
+        },
+        {
+          "name": "output at gap",
+          "pose": [
+            275.01718889125954,
+            -142.7070557733563,
+            -135.7710327555041,
+            50.0
+          ],
+          "z_surface_mm": 11.329999999999972,
+          "cell": "D+4",
+          "role": "output"
+        }
+      ],
+      "moves": [
+        {
+          "label": "approach dispense dry +20 mm",
+          "samples": 15,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat dispense dry +20 mm",
+          "samples": 15,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to pick glass at gap",
+          "samples": 93,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach pick glass at gap",
+          "samples": 34,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat pick glass at gap",
+          "samples": 34,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to place on Atom at gap",
+          "samples": 68,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach place on Atom at gap",
+          "samples": 17,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat place on Atom at gap",
+          "samples": 17,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to UV spot",
+          "samples": 29,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach UV spot",
+          "samples": 11,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat UV spot",
+          "samples": 11,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to pick from Atom at gap",
+          "samples": 29,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach pick from Atom at gap",
+          "samples": 17,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat pick from Atom at gap",
+          "samples": 17,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "travel to output at gap",
+          "samples": 48,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "approach output at gap",
+          "samples": 34,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        },
+        {
+          "label": "retreat output at gap",
+          "samples": 34,
+          "hits": {},
+          "first_pose": {},
+          "cure_obstacles": []
+        }
+      ]
+    }
+  ]
+}

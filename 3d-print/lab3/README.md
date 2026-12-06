@@ -92,6 +92,8 @@ Failid asuvad [ametlikus kaustas](https://github.com/KKallas/Narva-subjects/tree
 
 Iga füüsiline iteratsioon säilitatakse eraldi versioonina koos lähtefaili ja ekspordiga. [MG400 tööriista CAD-kandidaat v1](tool/README.md) sisaldab STEP-koostu, STL-e, parameetrilist lähtekoodi ja kaksiku aruannet. Kaustad `nut-pocket-test/`, `valve-mount/`, `purge-cup-holder/` ja `nozzle-park/` on eraldi detailide arenduseks.
 
+- 04.12.2026: [tööriista v7](tool/v7/README.md) — õpetaja klapikinnitus adapteriga, avatud jahutiga UV-lambi hoidik ja 38 mm nõel; lähtekood, STEP, prindiasendis STL-id, PrusaSlicer 3MF ja G-kood (Raimo).
+
 ## Andmehõive Lab 3 tilgaplaadid ja AtomS3R maketid
 
 - **Oranž V1:** 80 × 80 × 2,4 mm, oranž PLA. Klaasitoed ja Gridfinity liides puuduvad. Originaalfailid: [Fusion](https://github.com/Dennel04/data-acquisition-course/blob/9acedccc57e2071129754852e6df119f9962c7be/data-acquisition/lab3/tilgaplaat/v1/tilgaplaat_Lab3_v1.f3d), [STEP](https://github.com/Dennel04/data-acquisition-course/blob/9acedccc57e2071129754852e6df119f9962c7be/data-acquisition/lab3/tilgaplaat/v1/tilgaplaat_Lab3_v1.step), [STL](https://github.com/Dennel04/data-acquisition-course/blob/9acedccc57e2071129754852e6df119f9962c7be/data-acquisition/lab3/tilgaplaat/v1/tilgaplaat_Lab3_v1.stl), [3MF](https://github.com/Dennel04/data-acquisition-course/blob/9acedccc57e2071129754852e6df119f9962c7be/data-acquisition/lab3/tilgaplaat/v1/tilgaplaat_Lab3_v1.3mf), [OpenSCAD](https://github.com/Dennel04/data-acquisition-course/blob/9acedccc57e2071129754852e6df119f9962c7be/data-acquisition/lab3/tilgaplaat/v1/tilgaplaat_Lab3_v1.scad).
@@ -172,3 +174,10 @@ Lisa iga töökorra lõppu uus sissekanne; ära kirjuta varasemaid sissekandeid 
   ja piirab JSON-päringut. Tarkvaratestid kasutavad simulaatorit või
   kohalikku võltsrobotit. Enne päriskatset on vaja füüsilist hädastoppi,
   seiskumise ja ühenduse kao kontrolli ning kinnitatud tööriista koostu.
+
+
+**04.12.2026 — tööriista v7 prindifailid**
+
+- Raimo: süstlapea v4 (ühes tükis tääkliide, 4 mm vooliku liimiava), õpetaja `Solenoidklapi kinnitus.f3z` klapikoost adapteriga sambal (M4×45 poldid, mähis väljapoole), UV-lambi hoidik v3 (LED-plaat Ø19,9 mm, jahuti 24 × 24 × 9 mm õhu käes) ja süstla nõel 38 mm krae otsast. Failid ja kontrollid: [tool/v7](tool/v7/README.md).
+- Kontrollid CAD-is: staatilises koostus 0 lõiget; UV koonus jääb otsikust 91 mm kaugusele; yaw 50° marsruudil 0 kokkupõrget. Lineaarne FEA (PLA, 50 N üles) andis pea nihkeks 0,03 mm.
+- Viilutatud CORE One HF0.4, 0,20 mm, 3 perimeetrit, toed puuduvad: oranž plaat 53,9 g / 2 h 20 min, must plaat 14,4 g / 38 min. Printimine, kaalumine ja koostu kontroll on lahtised.

@@ -1,0 +1,110 @@
+{
+  "overlaps_mm3": {},
+  "camera_fov_overlap_mm3": {
+    "Bracket_v3": 0,
+    "Head_v4": 0.0,
+    "UV_lamp_holder_v3": 0,
+    "UV_lamp_keeper": 0,
+    "Valve_adapter": 0.0,
+    "Valve_nuts_M4": 0.0,
+    "Adapter_bolts_M4x16": 0.0,
+    "Hose_valve_to_head": 0.0,
+    "Hose_supply_stub": 0.0,
+    "Valve_mount_teacher": 0.0,
+    "Valve_clamp_teacher": 0.0,
+    "Washers_teacher": 0.0,
+    "Valve_bolts_M4x45": 0.0,
+    "Valve": 0.0
+  },
+  "uv_direct_ray_overlap_mm3": {
+    "Bracket_v3": 0.0,
+    "Head_v4": 0.0,
+    "UV_lamp_holder_v3": 0.0,
+    "UV_lamp_keeper": 0.0,
+    "Valve_adapter": 0.0,
+    "Valve_nuts_M4": 0.0,
+    "Adapter_bolts_M4x16": 0.0,
+    "Hose_valve_to_head": 0.0,
+    "Hose_supply_stub": 0.0,
+    "Valve_mount_teacher": 0.0,
+    "Valve_clamp_teacher": 0.0,
+    "Washers_teacher": 0.0,
+    "Valve_bolts_M4x45": 0.0,
+    "Valve": 0.0
+  },
+  "syringe_open_seated_vs_head_mm3": 0,
+  "syringe_locked_seated_vs_head_mm3": 0,
+  "insertion_lift_mm": 8.5,
+  "syringe_locked_pull_down_1mm_catches_mm3": 119.47,
+  "syringe_open_pull_down_1mm_free_mm3": 0,
+  "o_ring": "11.0 x 2.5",
+  "groove_root_d": 11.73,
+  "land_d": 15.48,
+  "solid_pla_g": {
+    "Bracket_v3": 51.1,
+    "Head_v4": 28.6,
+    "UV_lamp_holder_v3": 18.5,
+    "UV_lamp_keeper": 2.7,
+    "Valve_adapter": 13.3,
+    "Valve_mount_teacher": 12.1,
+    "Valve_clamp_teacher": 3.6
+  },
+  "steel_g": {
+    "Valve_bolts_M4x45": 15.4,
+    "Valve_nuts_M4": 3.8,
+    "Adapter_bolts_M4x16": 5.5,
+    "Washers_teacher": 11.6
+  },
+  "valve_g_datasheet": 35,
+  "needle": {
+    "tip_z": -54.05,
+    "length_with_tip": 129.4,
+    "uv_exit_cone_to_tip_mm": 91.24,
+    "uv_exit_cone_tip_overlap_mm3": 0.0,
+    "led_to_tip_mm": 113.1,
+    "tip_above_cup_bottom_mm": 15.15,
+    "collar_to_syringe_model_overlap_mm3": 0.0
+  },
+  "lamp": {
+    "heatsink_to_holder_min_gap_mm": 0.3,
+    "heatsink_to_keeper_gap_mm": 0.5,
+    "heatsink_to_bracket_gap_mm": 6.9,
+    "board_contact_ring_mm2": 107.4,
+    "fin_top_z": -11.900000000000002,
+    "led_tip_z": -24.3
+  },
+  "valve_centre_xy": [
+    25.82,
+    77.51
+  ],
+  "coil_dir": [
+    0.905,
+    0.426
+  ],
+  "valve_lowest_z": 29.82,
+  "hose_highest_z": 131.17,
+  "valve_gap_to_adapter_wall_mm": 0.6,
+  "spade_gap_to_plate_mm": 7.1,
+  "offsets_mm": {
+    "cup": [
+      0.0,
+      0.0,
+      -69.2
+    ],
+    "nozzle": [
+      51.0,
+      24.0,
+      -54.05000000000001
+    ],
+    "uv_spot": [
+      -55.0,
+      0.0,
+      -82.0
+    ],
+    "camera_center": [
+      36.8500006863085,
+      -7.120000064101166,
+      -82.0
+    ]
+  }
+}
