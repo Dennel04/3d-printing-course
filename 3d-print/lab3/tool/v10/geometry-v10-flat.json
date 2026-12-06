@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-06",
+  "part": "Valve_holder_v3",
+  "base": "Valve_holder_v1 (v9) unchanged except the valve face",
+  "holder_valid_single_solid": true,
+  "overlaps_mm3": {
+    "Valve_holder_v3 x Bracket_v3": 0,
+    "Valve_holder_v3 x Head_v5": 0,
+    "Valve_holder_v3 x UV_lamp_holder_v3": 0.0,
+    "Valve_holder_v3 x UV_lamp_keeper": 0.0,
+    "Valve_holder_v3 x LED_envelope": 0.0,
+    "Valve_holder_v3 x Heat_sink_envelope": 0.0,
+    "Valve_holder_v3 x Flange_reference": 0.0,
+    "Valve_holder_v3 x Cup_metal_envelope": 0.0,
+    "Valve_holder_v3 x Cup_rubber_envelope": 0.0,
+    "Valve_holder_v3 x Tip_envelope": 0.0,
+    "Valve_holder_v3 x XIAO_camera": 0.0,
+    "Valve_holder_v3 x Valve": 0,
+    "Valve_holder_v3 x Valve_clamp_teacher": 0,
+    "Valve_holder_v3 x Washer_top_teacher": 0.0,
+    "Valve_holder_v3 x Valve_bolts_M4x40": 0
+  },
+  "rim": {
+    "height": 1.0,
+    "wall": 1.2,
+    "clearance_per_side": 0.25,
+    "inner_x": 15.5,
+    "inner_end_y_teacher": 19.75,
+    "gap_rim_to_valve_mm": 0.25,
+    "gap_rim_to_bolts_mm": 1.65,
+    "gap_rim_to_clamp_mm": 13.5
+  },
+  "recesses": {},
+  "wall_between_recesses_mm": null,
+  "valve_solids_touching_face": 7,
+  "camera_fov_overlap_mm3": 0.0,
+  "uv_direct_ray_overlap_mm3": 0.0,
+  "solid_pla_g": 29.4,
+  "solid_pla_g_v1": 29.3
+}
