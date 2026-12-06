@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-06",
+  "part": "Valve_holder_v4",
+  "teacher_source": "Solenoid setup v5 (1.5 bar).f3z, KKallas/Narva-subjects 94b9a66 (05.12.2026)",
+  "teacher_v5_problem": {
+    "port_pitch": 3.8,
+    "tube_hole_d": 4.2,
+    "bores_overlap_mm": 0.4,
+    "tube_stop_d": 3.2,
+    "wall_between_stops_mm": 0.6
+  },
+  "holder_valid_single_solid": true,
+  "tube_pitch_mm": 6.2,
+  "tubes_teacher_xy": {
+    "R": [
+      0.0,
+      4.3
+    ],
+    "P": [
+      0.0,
+      10.5
+    ],
+    "A": [
+      0.0,
+      16.7
+    ]
+  },
+  "tube_depth_mm": 18.0,
+  "air_in_print_path_mm": 4.0,
+  "fan_angle_from_axis_deg": {
+    "R": 45.0,
+    "P": 11.3,
+    "A": 31.0
+  },
+  "port_face_walls_mm": {
+    "R-P": 2.2,
+    "P-A": 2.0
+  },
+  "toothpick": {
+    "d": 2.2,
+    "x": 2.7,
+    "teacher_z": -24.0,
+    "press_into_tube_mm": 0.4,
+    "open_fraction": {
+      "L": 0.294,
+      "R": 0.294
+    }
+  },
+  "min_wall_between_cuts_mm": {
+    "bore_R - bore_P": 1.4,
+    "bore_P - bore_A": 1.4,
+    "channel_P - channel_A": 2.0,
+    "channel_R - bore_P": 2.05,
+    "channel_R - channel_P": 2.13,
+    "bolt_0 - bore_A": 2.35,
+    "bore_P - channel_A": 2.48,
+    "channel_A - toothpick_L": 2.64,
+    "channel_A - toothpick_R": 2.64,
+    "channel_R - toothpick_L": 2.84,
+    "channel_R - toothpick_R": 2.84,
+    "channel_P - toothpick_L": 2.84
+  },
+  "channel_fraction_inside_part": {
+    "R": 0.922,
+    "P": 0.905,
+    "A": 0.914
+  },
+  "overlaps_mm3": {
+    "Valve_holder_v4 x Bracket_v3": 0,
+    "Valve_holder_v4 x Head_v5": 0,
+    "Valve_holder_v4 x UV_lamp_holder_v3": 0.0,
+    "Valve_holder_v4 x UV_lamp_keeper": 0.0,
+    "Valve_holder_v4 x LED_envelope": 0.0,
+    "Valve_holder_v4 x Heat_sink_envelope": 0.0,
+    "Valve_holder_v4 x Flange_reference": 0.0,
+    "Valve_holder_v4 x Cup_metal_envelope": 0.0,
+    "Valve_holder_v4 x Cup_rubber_envelope": 0.0,
+    "Valve_holder_v4 x Tip_envelope": 0.0,
+    "Valve_holder_v4 x XIAO_camera": 0.0,
+    "Valve_holder_v4 x Valve": 0,
+    "Valve_holder_v4 x Valve_clamp_teacher": 0,
+    "Valve_holder_v4 x Washer_top_teacher": 0.0,
+    "Valve_holder_v4 x Valve_bolts_M4x40": 0
+  },
+  "camera_fov_overlap_mm3": 0.0,
+  "uv_direct_ray_overlap_mm3": 0.0,
+  "solid_pla_g": 29.6
+}
